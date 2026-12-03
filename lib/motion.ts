@@ -30,3 +30,15 @@ export function motionReady(): Motion | null {
 export function prefersReducedMotion(): boolean {
   return typeof window !== 'undefined' && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 }
+
+type Scroll = { gsap: typeof import('gsap').gsap; ScrollTrigger: typeof import('gsap/ScrollTrigger').ScrollTrigger };
+let scrollCache: Promise<Scroll> | null = null;
+
+/** GSAP + ScrollTrigger, chargés seulement sur les pages qui en ont besoin (vue éclatée). */
+export function loadScroll(): Promise<Scroll> {
+  scrollCache ??= Promise.all([import('gsap'), import('gsap/ScrollTrigger')]).then(([g, s]) => {
+    g.gsap.registerPlugin(s.ScrollTrigger);
+    return { gsap: g.gsap, ScrollTrigger: s.ScrollTrigger };
+  });
+  return scrollCache;
+}

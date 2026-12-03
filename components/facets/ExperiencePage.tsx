@@ -2,7 +2,7 @@ import { getTranslations } from 'next-intl/server';
 import { ContactSection } from '@/components/sections/ContactSection';
 import { PathSection } from '@/components/sections/PathSection';
 import type { FacetId, Locale } from '@/content/schema';
-import { cvPath, routePath } from '@/lib/paths';
+import { cvPath, projectPath, routePath } from '@/lib/paths';
 import { facetViews, profile, projectViews, whiteLightView } from '@/lib/view';
 import { Experience } from './Experience';
 
@@ -12,6 +12,11 @@ export async function ExperiencePage({ locale, facet }: { locale: Locale; facet:
   const tm = await getTranslations({ locale, namespace: 'meta' });
   const facets = facetViews(locale);
   const white = whiteLightView(locale);
+
+  const to = await getTranslations({ locale, namespace: 'opening' });
+  const projects = projectViews(locale);
+  const notes = profile.notes.map((n) => ({ label: t(`notes.${n.key}`), value: n.value[locale] }));
+  const projectPaths = Object.fromEntries(projects.map((p) => [p.slug, projectPath(locale, p.slug)]));
 
   const titles = Object.fromEntries([
     ['white', tm('homeTitle')],
@@ -24,7 +29,9 @@ export async function ExperiencePage({ locale, facet }: { locale: Locale; facet:
         initialFacet={facet}
         facets={facets}
         white={white}
-        projects={projectViews(locale)}
+        projects={projects}
+        notes={notes}
+        projectPaths={projectPaths}
         identity={{ name: profile.name, title: profile.title[locale], hook: profile.hook[locale] }}
         links={{
           projects: '#projets',
@@ -58,6 +65,9 @@ export async function ExperiencePage({ locale, facet }: { locale: Locale; facet:
           },
           code: t('code'),
           demo: t('demo'),
+          open: t('open'),
+          skip: to('skip'),
+          openingLabel: to.raw('label') as string,
           stageCaption: locale === 'fr' ? 'Fig. 1 — prisme, 6 faces' : 'Fig. 1 — prism, 6 faces',
         }}
       />

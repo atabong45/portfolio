@@ -14,6 +14,9 @@ type UiState = {
   hydrateTier: () => void;
   setTier: (tier: TierLevel, fromUser: boolean) => void;
   downgrade: () => void;
+  /** Mode radiographie (lentille à rayons X). */
+  xray: boolean;
+  setXray: (on: boolean) => void;
 };
 
 const TIER_KEY = 'tier';
@@ -41,6 +44,11 @@ export const useUi = create<UiState>((set, get) => ({
     }
     applyTier(tier, fromUser ? 'user' : 'auto');
     set({ tier, tierFromUser: fromUser, downgraded: false });
+  },
+  xray: false,
+  setXray: (on) => {
+    document.documentElement.classList.toggle('xray-on', on);
+    set({ xray: on });
   },
   downgrade: () => {
     if (get().tierFromUser || get().tier !== 'c') return;

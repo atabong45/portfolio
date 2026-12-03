@@ -83,6 +83,8 @@ export const profileSchema = z.object({
   photo: z.object({ base: text, alt: localized }),
   cv: z.object({ fr: text, en: text }),
   siteRepo: url,
+  /** Annotations révélées par la radiographie sur l'en-tête de l'accueil. */
+  notes: z.array(z.object({ key: z.enum(['identity', 'education', 'stack', 'signature', 'base']), value: localized })).length(5),
 });
 
 export const timelineSchema = z.object({

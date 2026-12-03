@@ -487,3 +487,263 @@ a { color: inherit; text-decoration: none; }
 
 /* Le faisceau entrant naît dans le noir plutôt qu'au bord du canevas. */
 .hero-stage > div, .prism-svg { -webkit-mask-image: linear-gradient(to right, transparent 0, #000 14%); mask-image: linear-gradient(to right, transparent 0, #000 14%); }
+
+/* ───────────────────────── Radiographie (conception 5.4) ───────────────────────── */
+:root { --xr-r: 130px; }
+.xray { position: relative; isolation: isolate; }
+.xray-plan {
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  pointer-events: none;
+  opacity: 0;
+  background-color: var(--color-bp-bg);
+  color: var(--color-bp-text);
+  -webkit-mask-image: radial-gradient(circle var(--xr-r) at var(--x, -9999px) var(--y, -9999px), #000 calc(100% - 1.5px), transparent 100%);
+  mask-image: radial-gradient(circle var(--xr-r) at var(--x, -9999px) var(--y, -9999px), #000 calc(100% - 1.5px), transparent 100%);
+  transition: opacity 0.25s var(--ease-out);
+}
+html.xray-on .xray-plan,
+html.xray-touch .xray.touched > .xray-plan { opacity: 1; }
+html.xray-on .xray { cursor: crosshair; }
+/* Tactile : la vue plan s'affiche en entier, révélée par un balayage horizontal. */
+html.xray-on.xray-coarse .xray-plan {
+  -webkit-mask-image: linear-gradient(to right, #000 50%, transparent 50%);
+  mask-image: linear-gradient(to right, #000 50%, transparent 50%);
+  -webkit-mask-size: 200% 100%;
+  mask-size: 200% 100%;
+  animation: xray-sweep 0.9s var(--ease-inout) forwards;
+}
+@keyframes xray-sweep {
+  from { -webkit-mask-position: 100% 0; mask-position: 100% 0; }
+  to { -webkit-mask-position: 0 0; mask-position: 0 0; }
+}
+.xray-reticle {
+  position: fixed;
+  left: 0;
+  top: 0;
+  z-index: 70;
+  width: 0;
+  height: 0;
+  pointer-events: none;
+  display: none;
+}
+.xray-reticle::before {
+  content: '';
+  position: absolute;
+  left: calc(var(--xr-r) * -1);
+  top: calc(var(--xr-r) * -1);
+  width: calc(var(--xr-r) * 2);
+  height: calc(var(--xr-r) * 2);
+  border-radius: 50%;
+  border: 1px solid var(--color-bp-line);
+  box-shadow: -1.5px 0 0 -0.5px oklch(0.85 0.1 200 / 0.7), 1.5px 0 0 -0.5px oklch(0.75 0.12 290 / 0.7);
+  transform: scale(0.08);
+  transition: transform 0.25s var(--ease-out);
+}
+.xray-reticle.over::before { transform: scale(1); }
+html.xray-on:not(.xray-coarse):not(.xray-ring-on) .xray-reticle { display: block; }
+.xray-ring { position: fixed; left: 0; top: 0; z-index: 70; pointer-events: none; will-change: transform; }
+
+.xray-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 32px;
+  padding: 0 10px;
+  border: 1px solid var(--color-line);
+  color: var(--color-paper-dim);
+  font-size: 0.8125rem;
+  transition: color 0.2s, border-color 0.2s, background-color 0.2s;
+}
+.xray-toggle svg { width: 14px; height: 14px; }
+.xray-toggle kbd { font-family: var(--font-mono); font-size: 0.6875rem; opacity: 0.7; }
+.xray-toggle:hover { color: var(--color-paper); border-color: var(--color-paper-faint); }
+.xray-toggle[aria-pressed='true'] { color: var(--color-bp-text); background: var(--color-bp-bg); border-color: var(--color-bp-line); }
+
+/* Plan SVG */
+.blueprint { display: block; width: 100%; height: 100%; }
+.blueprint .bp-text { font-family: var(--font-mono); font-size: 11px; fill: var(--color-bp-text); }
+.blueprint .bp-label { font-family: var(--font-mono); font-size: 10px; letter-spacing: 0.08em; fill: var(--color-bp-text); }
+.blueprint .bp-index { font-family: var(--font-mono); font-size: 9px; letter-spacing: 0.1em; fill: var(--color-bp-line); }
+
+/* Radiographie de l'en-tête : le même texte au trait, plus des cotes sur Stéphane */
+.hero-plan {
+  margin: -16px;
+  padding: 16px;
+  background-image:
+    linear-gradient(color-mix(in oklab, var(--color-bp-line) 14%, transparent) 1px, transparent 1px),
+    linear-gradient(90deg, color-mix(in oklab, var(--color-bp-line) 14%, transparent) 1px, transparent 1px);
+  background-size: 24px 24px;
+}
+.hero-plan .hero-name, .hero-plan .hero-title { color: var(--color-bp-line); }
+.hero-plan .hero-hook { color: transparent; -webkit-text-stroke: 1px var(--color-bp-line); }
+.hero-notes { margin-top: 26px; display: grid; gap: 10px; max-width: 46ch; }
+.hero-notes li {
+  display: grid;
+  grid-template-columns: 7.5rem 1fr;
+  gap: 12px;
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  letter-spacing: 0.04em;
+  padding-top: 8px;
+  border-top: 1px dashed color-mix(in oklab, var(--color-bp-line) 55%, transparent);
+}
+.note-label { color: var(--color-bp-line); text-transform: uppercase; letter-spacing: 0.1em; }
+.note-value { color: var(--color-bp-text); }
+
+/* Plan dans les cartes */
+.card-plan { display: grid; place-items: center; padding: 12px; }
+.card-plan .blueprint { max-height: 100%; }
+.card-link { background-image: linear-gradient(currentColor, currentColor); background-size: 0% 1px; background-position: 0 92%; background-repeat: no-repeat; transition: background-size 0.45s var(--ease-out); }
+.card-link:hover, .card-link:focus-visible { background-size: 100% 1px; }
+.card-link::after { content: ''; position: absolute; inset: 0; z-index: 1; }
+.card-links { position: relative; z-index: 2; }
+
+/* ───────────────────────── Ouverture « anomalie isolée » (conception 5.1) ───────────────────────── */
+.opening { display: none; }
+html[data-opening] .opening {
+  --bg: 1;
+  display: block;
+  position: fixed;
+  inset: 0;
+  z-index: 90;
+  background: rgb(7 8 11 / var(--bg));
+  /* Filet de sécurité : si le script échoue, l'écran se libère seul. */
+  animation: opening-safety 0.3s ease 4.2s forwards;
+}
+html[data-opening='short'] .opening { animation-delay: 2.4s; }
+.opening canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
+.opening-label {
+  position: absolute;
+  left: 0;
+  top: 0;
+  color: var(--color-paper);
+  opacity: 0;
+  white-space: nowrap;
+  pointer-events: none;
+}
+.opening-skip { position: absolute; right: var(--gutter); bottom: 24px; background: var(--color-ink-0); }
+.opening.opening-out { opacity: 0; transition: opacity 0.3s ease; }
+@keyframes opening-safety { to { opacity: 0; visibility: hidden; } }
+
+/* ───────────────────────── Fiche projet ───────────────────────── */
+.breadcrumb { margin-bottom: 28px; }
+.project-head { display: grid; gap: 14px; max-width: 72ch; margin-bottom: clamp(32px, 5vw, 56px); }
+.project-title { font-size: clamp(3rem, 8vw, 7rem); line-height: 0.95; letter-spacing: -0.02em; }
+.project-lead { font-size: clamp(1.125rem, 1.6vw, 1.375rem); line-height: 1.45; }
+.project-figures { margin-top: 8px; }
+.project-figure { margin: 0; display: grid; gap: 12px; }
+.figure-frame { aspect-ratio: 16 / 9; background: var(--color-ink-1); border: 1px solid var(--color-line); overflow: hidden; }
+.surface { position: absolute; inset: 0; }
+.surface-img { object-fit: cover; filter: grayscale(1) contrast(1.05) brightness(0.72); }
+.cover {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  background:
+    radial-gradient(ellipse at 70% 40%, color-mix(in oklab, var(--color-paper) 6%, transparent), transparent 60%),
+    var(--color-ink-1);
+}
+.cover span { font-size: clamp(3rem, 9vw, 8rem); font-style: italic; color: color-mix(in oklab, var(--color-paper) 85%, transparent); }
+.figure-frame .xray-plan { padding: 2%; }
+@media (max-width: 700px) { .figure-frame { aspect-ratio: 4 / 3; } }
+
+/* Vue éclatée (conception 5.5) */
+.exploded-track { position: relative; }
+.exploded-track.is-scrubbed { height: 230vh; }
+.exploded-sticky {
+  display: grid;
+  grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr);
+  gap: var(--gutter);
+  align-items: center;
+}
+.exploded-track.is-scrubbed .exploded-sticky {
+  position: sticky;
+  top: calc(var(--header-h) + 24px);
+  min-height: calc(100svh - var(--header-h) - 48px);
+}
+.exploded-stage { perspective: 1600px; display: grid; place-items: center; min-height: 420px; }
+.exploded-stack {
+  --p: 1;
+  --sep: calc(10px + var(--p) * 62px);
+  position: relative;
+  width: min(100%, 520px);
+  height: 300px;
+  transform-style: preserve-3d;
+  transform: rotateX(56deg) rotateZ(-36deg);
+}
+.plate {
+  position: absolute;
+  inset: 0;
+  transform-style: preserve-3d;
+  transform: translateZ(calc(var(--k) * var(--sep)));
+  background: color-mix(in oklab, var(--color-ink-1) 62%, transparent);
+  border: 1px solid color-mix(in oklab, var(--color-paper-faint) 60%, transparent);
+  padding: 18px 20px;
+  display: grid;
+  align-content: end;
+  gap: 12px;
+  transition: border-color 0.3s, background-color 0.3s;
+}
+.plate[data-active='true'] { border-color: var(--color-bp-line); background: color-mix(in oklab, var(--color-bp-bg) 78%, transparent); }
+.plate-face { display: flex; align-items: baseline; gap: 12px; text-align: left; }
+.plate-index { color: var(--color-bp-line); }
+.plate-title { font-family: var(--font-display); font-size: 1.75rem; line-height: 1; }
+.plate-chips { display: flex; flex-wrap: wrap; gap: 6px; }
+.plate-chips li { font-family: var(--font-mono); font-size: 0.75rem; padding: 4px 8px; border: 1px solid var(--color-line); color: var(--color-paper-dim); }
+.exploded-legend { display: grid; gap: 12px; align-content: center; }
+.legend-title { font-size: clamp(2rem, 3.4vw, 3rem); line-height: 1; }
+.exploded-legend ul { display: grid; gap: 8px; font-size: 0.9375rem; }
+.exploded-legend li { padding-top: 8px; border-top: 1px solid var(--color-line); }
+
+/* Niveau léger et petits écrans : séparation verticale, sans perspective */
+[data-tier='l'] .exploded-stack, [data-tier='t'] .exploded-stack {
+  transform: none;
+  height: auto;
+  display: grid;
+  gap: calc(4px + var(--p) * 20px);
+}
+[data-tier='l'] .plate, [data-tier='t'] .plate { position: relative; transform: none; align-content: start; }
+[data-tier='l'] .exploded-stage, [data-tier='t'] .exploded-stage { min-height: 0; perspective: none; }
+@media (max-width: 900px) {
+  .exploded-sticky { grid-template-columns: 1fr; }
+  .exploded-legend { display: none; }
+  .exploded-track.is-scrubbed { height: 170vh; }
+  .exploded-stack { transform: none; height: auto; display: grid; gap: calc(4px + var(--p) * 20px); }
+  .plate { position: relative; transform: none; align-content: start; }
+  .exploded-stage { min-height: 0; perspective: none; }
+}
+
+/* « Lu sous l'angle… » et architecture en texte */
+.readings { display: grid; gap: 16px; max-width: 76ch; margin-bottom: 40px; }
+.reading-tabs { display: flex; flex-wrap: wrap; gap: 6px; }
+.reading-tabs button {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 40px;
+  padding: 0 14px;
+  border: 1px solid var(--color-line);
+  font-size: 0.875rem;
+  color: var(--color-paper-dim);
+}
+.reading-tabs button[aria-selected='true'] { color: var(--color-ink-0); background: var(--sw); border-color: var(--sw); }
+.reading-tabs button[aria-selected='true'] .swatch { background: var(--color-ink-0); }
+.reading-panel { border-left: 1px solid var(--sw); padding-left: 16px; font-size: 1.0625rem; }
+.reading-panel h3 { color: var(--sw); margin-bottom: 4px; }
+.arch-text { border-top: 1px solid var(--color-line); padding-top: 16px; max-width: 76ch; }
+.arch-text summary { cursor: pointer; color: var(--color-paper-dim); min-height: 32px; }
+.arch-text ol { display: grid; gap: 14px; margin-top: 16px; }
+.arch-text h3 { font-size: 1rem; }
+.arch-text ul { color: var(--color-paper-dim); font-size: 0.9375rem; padding-left: 16px; list-style: square; }
+.next-project { display: grid; gap: 8px; padding-block: 40px 96px; border-top: 1px solid var(--color-line); }
+.next-project a { font-size: clamp(2rem, 5vw, 4rem); line-height: 1; width: fit-content; }
+
+@media print {
+  .xray-plan, .xray-reticle, .xray-ring, .opening, .exploded-legend { display: none !important; }
+}
+/* Couche plan isolée dans sa propre couche de composition : le masque ne repeint qu'elle. */
+html.xray-on .xray-plan { will-change: mask-image, -webkit-mask-image; contain: paint; }
+@media (pointer: coarse) { .xray-toggle kbd, .selector kbd { display: none; } }

@@ -5,6 +5,7 @@ export const PATHNAMES = {
   '/': '/',
   '/voir/[facette]': { fr: '/voir/[facette]', en: '/view/[facette]' },
   '/projets': { fr: '/projets', en: '/projects' },
+  '/projets/[slug]': { fr: '/projets/[slug]', en: '/projects/[slug]' },
   '/lecture': { fr: '/lecture', en: '/quick-read' },
   '/mentions': { fr: '/mentions', en: '/legal' },
 } as const;
@@ -22,10 +23,15 @@ export const FACET_SLUGS: Record<FacetId, Record<Locale, string>> = {
 
 const prefix = (locale: Locale) => (locale === 'fr' ? '' : `/${locale}`);
 
-export function routePath(locale: Locale, key: Exclude<RouteKey, '/voir/[facette]'>): string {
+export function routePath(locale: Locale, key: Exclude<RouteKey, '/voir/[facette]' | '/projets/[slug]'>): string {
   const entry = PATHNAMES[key];
   const p = typeof entry === 'string' ? entry : entry[locale];
   return p === '/' ? prefix(locale) || '/' : `${prefix(locale)}${p}`;
+}
+
+/** Fiche projet (`/projets/makora`, `/en/projects/makora`). Les slugs de projet sont les mêmes dans les deux langues. */
+export function projectPath(locale: Locale, slug: string): string {
+  return `${prefix(locale)}${PATHNAMES['/projets/[slug]'][locale].replace('[slug]', slug)}`;
 }
 
 /** Ancre d'une section de l'accueil (`/#contact`, `/en#contact`). */
@@ -66,8 +72,10 @@ export function otherLocalePath(pathname: string): { locale: Locale; path: strin
   const facet = facetFromPath(clean);
   if (facet !== undefined) return { locale: to, path: facetPath(to, facet) };
   const rest = from === 'en' ? clean.slice(3) || '/' : clean;
+  const project = rest.match(/^\/(?:projets|projects)\/([a-z0-9-]+)$/);
+  if (project) return { locale: to, path: projectPath(to, project[1]!) };
   for (const key of Object.keys(PATHNAMES) as RouteKey[]) {
-    if (key === '/voir/[facette]' || key === '/') continue;
+    if (key === '/voir/[facette]' || key === '/projets/[slug]' || key === '/') continue;
     const entry = PATHNAMES[key];
     // Côté serveur, le chemin interne anglais garde les segments français (/en/projets) : on accepte les deux.
     if (typeof entry !== 'string' && (entry[from] === rest || entry.fr === rest)) return { locale: to, path: routePath(to, key) };

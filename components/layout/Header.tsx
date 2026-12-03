@@ -6,6 +6,7 @@ import { facetPath, homeAnchor, routePath } from '@/lib/paths';
 import { facetViews, profile, whiteLightView } from '@/lib/view';
 import { LocaleSwitch } from './LocaleSwitch';
 import { Monogram } from './Monogram';
+import { XrayToggle } from '@/components/xray/XrayToggle';
 
 export async function Header({ locale }: { locale: Locale }) {
   const t = await getTranslations({ locale, namespace: 'nav' });
@@ -42,6 +43,7 @@ export async function Header({ locale }: { locale: Locale }) {
           <Link href={routePath(locale, '/projets')}>{t('projects')}</Link>
           <a href={homeAnchor(locale, 'parcours')}>{t('path')}</a>
           <a href={homeAnchor(locale, 'contact')}>{t('contact')}</a>
+          <XrayToggle label={t('xray')} hint={t('xrayHint')} />
           <Link href={quick} className="nav-pill">
             {t('quickRead')}
           </Link>
@@ -49,9 +51,7 @@ export async function Header({ locale }: { locale: Locale }) {
         </nav>
 
         <div className="nav-mobile">
-          <Link href={quick} className="mono">
-            {t('quickRead')}
-          </Link>
+          <XrayToggle label={t('xray')} hint={t('xrayHint')} />
           <details>
             <summary>{t('menu')}</summary>
             <div className="mobile-sheet">
@@ -66,6 +66,7 @@ export async function Header({ locale }: { locale: Locale }) {
               <Link href={routePath(locale, '/projets')}>{t('projects')}</Link>
               <a href={homeAnchor(locale, 'parcours')}>{t('path')}</a>
               <a href={homeAnchor(locale, 'contact')}>{t('contact')}</a>
+              <Link href={quick}>{t('quickRead')}</Link>
               <LocaleSwitch label={t('switchLocale')} {...switchProps} />
             </div>
           </details>
