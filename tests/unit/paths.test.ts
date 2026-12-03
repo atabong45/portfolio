@@ -58,3 +58,13 @@ describe('chemins internes côté serveur', () => {
     expect(otherLocalePath('/fr/lecture').path).toBe('/en/quick-read');
   });
 });
+
+describe('fiches projet', () => {
+  it('ont une URL par langue et un équivalent dans l’autre langue', async () => {
+    const { projectPath } = await import('@/lib/paths');
+    expect(projectPath('fr', 'makora')).toBe('/projets/makora');
+    expect(projectPath('en', 'makora')).toBe('/en/projects/makora');
+    expect(otherLocalePath('/projets/makora').path).toBe('/en/projects/makora');
+    expect(otherLocalePath('/en/projects/agt-assist').path).toBe('/projets/agt-assist');
+  });
+});

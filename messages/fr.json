@@ -20,7 +20,9 @@
     "quickRead": "Lecture rapide",
     "switchLocale": "English",
     "switchLocaleLabel": "Read in English",
-    "menu": "Menu"
+    "menu": "Menu",
+    "xray": "Radiographie",
+    "xrayHint": "Révéler l’architecture sous la surface (touche R ; Alt + molette pour la taille)"
   },
   "experience": {
     "selector": "Voir sous l’angle",
@@ -31,7 +33,12 @@
     "proofs": "Preuves",
     "spectrumTitle": "Le spectre",
     "spectrumIntro": "Six angles, quatre niveaux d’engagement. Pas de pourcentages : des preuves.",
-    "levels": { "coeur": "Cœur", "signature": "Signature", "levier": "Levier", "reflexe": "Réflexe" },
+    "levels": {
+      "coeur": "Cœur",
+      "signature": "Signature",
+      "levier": "Levier",
+      "reflexe": "Réflexe"
+    },
     "tools": "Outils pratiqués",
     "projectsTitle": "Projets",
     "projectsIntro": "Ordonnés selon l’angle choisi.",
@@ -58,7 +65,15 @@
     "whatsapp": "WhatsApp",
     "copy": "Copier l’adresse",
     "copied": "Adresse copiée",
-    "downgraded": "Expérience allégée pour garder la fluidité."
+    "downgraded": "Expérience allégée pour garder la fluidité.",
+    "notes": {
+      "identity": "Identité",
+      "education": "Formation",
+      "stack": "Pile",
+      "signature": "Signature",
+      "base": "Base"
+    },
+    "open": "Ouvrir la fiche"
   },
   "footer": {
     "project": "Projet",
@@ -69,7 +84,11 @@
     "source": "Code source",
     "legal": "Mentions légales",
     "tier": "Expérience",
-    "tiers": { "c": "Complète", "l": "Légère", "t": "Texte" },
+    "tiers": {
+      "c": "Complète",
+      "l": "Légère",
+      "t": "Texte"
+    },
     "auto": "auto"
   },
   "projects": {
@@ -92,5 +111,22 @@
     "title": "Cette page n’existe pas.",
     "body": "Le lien est peut-être ancien. Revenez à l’accueil ou passez par la lecture rapide.",
     "home": "Accueil"
+  },
+  "project": {
+    "breadcrumb": "Projets",
+    "figure": "Fig. 2 — activez la radiographie (touche R) pour voir l’architecture sous la surface.",
+    "explodedTitle": "Vue éclatée",
+    "explodedHint": "Faites défiler : les couches du projet se séparent. Survolez ou choisissez une couche pour la détailler.",
+    "layer": "Couche",
+    "readings": "Lu sous l’angle…",
+    "archText": "Architecture en texte",
+    "next": "Projet suivant",
+    "keyFigures": "Chiffres clés",
+    "credit": "Image d’illustration · {credit}",
+    "metaTitle": "{project} · Projets · Stéphane Atabong"
+  },
+  "opening": {
+    "skip": "Passer",
+    "label": "anomalie isolée · profondeur {depth}"
   }
 }

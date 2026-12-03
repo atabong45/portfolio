@@ -63,7 +63,7 @@ test('le niveau léger affiche le prisme SVG sans WebGL', async ({ page }) => {
   await page.goto('/');
   await expect(page.locator('.prism-svg')).toBeVisible();
   await page.waitForTimeout(1500);
-  await expect(page.locator('canvas')).toHaveCount(0);
+  await expect(page.locator('.hero-stage canvas')).toHaveCount(0);
 });
 
 test('le sélecteur de niveau change data-tier et le mémorise', async ({ page }) => {

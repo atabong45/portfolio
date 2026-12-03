@@ -20,7 +20,9 @@
     "quickRead": "Quick read",
     "switchLocale": "Français",
     "switchLocaleLabel": "Lire en français",
-    "menu": "Menu"
+    "menu": "Menu",
+    "xray": "X-ray",
+    "xrayHint": "Reveal the architecture beneath the surface (R key; Alt + wheel for size)"
   },
   "experience": {
     "selector": "View through the lens of",
@@ -31,7 +33,12 @@
     "proofs": "Evidence",
     "spectrumTitle": "The spectrum",
     "spectrumIntro": "Six angles, four levels of commitment. No percentages: evidence.",
-    "levels": { "coeur": "Core", "signature": "Signature", "levier": "Lever", "reflexe": "Reflex" },
+    "levels": {
+      "coeur": "Core",
+      "signature": "Signature",
+      "levier": "Lever",
+      "reflexe": "Reflex"
+    },
     "tools": "Tools in use",
     "projectsTitle": "Projects",
     "projectsIntro": "Ordered by the chosen angle.",
@@ -58,7 +65,15 @@
     "whatsapp": "WhatsApp",
     "copy": "Copy address",
     "copied": "Address copied",
-    "downgraded": "Lighter experience to keep things smooth."
+    "downgraded": "Lighter experience to keep things smooth.",
+    "notes": {
+      "identity": "Identity",
+      "education": "Education",
+      "stack": "Stack",
+      "signature": "Signature",
+      "base": "Base"
+    },
+    "open": "Open the case study"
   },
   "footer": {
     "project": "Project",
@@ -69,7 +84,11 @@
     "source": "Source code",
     "legal": "Legal notice",
     "tier": "Experience",
-    "tiers": { "c": "Full", "l": "Light", "t": "Text" },
+    "tiers": {
+      "c": "Full",
+      "l": "Light",
+      "t": "Text"
+    },
     "auto": "auto"
   },
   "projects": {
@@ -92,5 +111,22 @@
     "title": "This page does not exist.",
     "body": "The link may be outdated. Go back home or use the quick read.",
     "home": "Home"
+  },
+  "project": {
+    "breadcrumb": "Projects",
+    "figure": "Fig. 2 — turn on X-ray (R key) to see the architecture beneath the surface.",
+    "explodedTitle": "Exploded view",
+    "explodedHint": "Scroll: the project’s layers come apart. Hover or pick a layer for details.",
+    "layer": "Layer",
+    "readings": "Seen through…",
+    "archText": "Architecture as text",
+    "next": "Next project",
+    "keyFigures": "Key figures",
+    "credit": "Illustrative image · {credit}",
+    "metaTitle": "{project} · Projects · Stéphane Atabong"
+  },
+  "opening": {
+    "skip": "Skip",
+    "label": "anomaly isolated · depth {depth}"
   }
 }

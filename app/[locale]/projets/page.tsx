@@ -2,7 +2,7 @@ import type { Metadata } from 'next';
 import { getTranslations, setRequestLocale } from 'next-intl/server';
 import type { Locale } from '@/content/schema';
 import { orderProjects, tintVar } from '@/lib/facet';
-import { routePath } from '@/lib/paths';
+import { projectPath, routePath } from '@/lib/paths';
 import { facetViews, projectViews } from '@/lib/view';
 
 export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }): Promise<Metadata> {
@@ -38,7 +38,11 @@ export default async function ProjectsPage({ params }: { params: Promise<{ local
                 {te(`status.${p.status}`)} · {p.period}
               </span>
             </div>
-            <h2 className="card-title">{p.title}</h2>
+            <h2 className="card-title">
+              <a href={projectPath(locale, p.slug)} className="card-link">
+                {p.title}
+              </a>
+            </h2>
             <p className="card-one">{p.oneLiner}</p>
             <p className="dim" style={{ fontSize: '0.9375rem' }}>
               {p.role}

@@ -38,4 +38,11 @@ export const profile: Profile = {
   },
   cv: { fr: '/cv/CV-Stephane-Atabong-FR.pdf', en: '/cv/CV-Stephane-Atabong-EN.pdf' },
   siteRepo: 'https://github.com/atabong45/portfolio',
+  notes: [
+    { key: 'identity', value: { fr: 'Atabong Efon Stéphane Fritz', en: 'Atabong Efon Stéphane Fritz' } },
+    { key: 'education', value: { fr: 'ENSPY 2023–2026 · mention Très bien', en: 'ENSPY 2023–2026 · highest honours' } },
+    { key: 'stack', value: { fr: 'Python · TypeScript · Java · SQL', en: 'Python · TypeScript · Java · SQL' } },
+    { key: 'signature', value: { fr: 'IA explicable · agents LLM', en: 'Explainable AI · LLM agents' } },
+    { key: 'base', value: { fr: 'Douala, CM · UTC+1 · sur site ou à distance', en: 'Douala, CM · UTC+1 · on-site or remote' } },
+  ],
 };

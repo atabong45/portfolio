@@ -21,13 +21,20 @@ npm run test:e2e   # après un build ; PW_CHROME_PATH=/usr/bin/google-chrome pou
 - `components/prism/` : prisme WebGL (`PrismScene`), prisme SVG léger (`PrismSvg`), choix du rendu (`PrismStage`).
 - `components/facets/Experience.tsx` : accueil orienté par une facette.
 - `shaders/` : verre du prisme et faisceaux.
+- `components/xray/`, `lib/blueprint.ts`, `lib/xray-ring.ts` : radiographie et plans générés.
+- `components/exploded/`, `components/opening/`, `lib/isolation.ts` : vue éclatée et ouverture.
 - `docs/` : décisions d'architecture (ADR).
 
 ## Niveaux d'expérience
 Complète (WebGL), légère (SVG) ou texte : choisis automatiquement avant le premier affichage, modifiables dans le pied de page. Voir `docs/adr-001-niveaux-experience.md`.
 
+## Radiographie, vue éclatée, ouverture
+- **Radiographie** (bouton de l'en-tête ou touche R ; Alt + molette pour la taille) : une lentille révèle le plan technique sous la surface, généré à partir des couches de chaque projet. Voir `docs/adr-007-radiographie.md`.
+- **Vue éclatée** sur chaque fiche projet (`/projets/[slug]`) : les couches se séparent au défilement (CSS 3D + ScrollTrigger).
+- **Ouverture « anomalie isolée »** : un arbre d'isolation isole un point rouge qui devient le faisceau du prisme, une fois par session. Voir `docs/adr-008-ouverture.md`.
+
 ## Raccourcis
-`1`–`6` facettes · `0` lumière blanche · `L` lecture rapide.
+`1`–`6` facettes · `0` lumière blanche · `R` radiographie · `Échap` l'éteindre · `L` lecture rapide.
 
 ## Déploiement
 Vercel, une branche par passe avec aperçu automatique, fusion dans `main` après relecture. L'assistant (passe 4) demandera `GEMINI_API_KEY` et `GEMINI_MODEL` dans les variables d'environnement Vercel.

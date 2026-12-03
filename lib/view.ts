@@ -1,6 +1,7 @@
 import 'server-only';
 import { facets, profile, projects, whiteLight } from '@/content';
 import type { FacetId, Locale } from '@/content/schema';
+import { layoutPlan, type Plan } from './blueprint';
 import { facetPath } from './paths';
 
 export type FigureView = { value: string; label: string };
@@ -35,7 +36,20 @@ export type ProjectView = {
   stack: string[];
   links: { code?: string[]; demo?: string };
   team?: string;
+  layers: LayerView[];
+  /** Plan compact pour les cartes (radiographie). */
+  plan: Plan;
+  media: { src: string; alt: string; credit: string }[];
 };
+
+export type LayerView = { id: string; title: string; components: { name: string; note?: string }[] };
+
+export function planFor(layers: LayerView[], compact: boolean, label = ''): Plan {
+  return layoutPlan(
+    layers.map((l) => ({ id: l.id, title: l.title, components: l.components.map((c) => c.name) })),
+    compact ? { width: 640, compact: true, label } : { width: 820, label },
+  );
+}
 
 export function facetViews(locale: Locale): FacetView[] {
   return [...facets]
@@ -68,6 +82,11 @@ export function projectViews(locale: Locale): ProjectView[] {
   return projects.map((p) => {
     const readings: Partial<Record<FacetId, string>> = {};
     for (const [k, v] of Object.entries(p.readings)) if (v) readings[k as FacetId] = v[locale];
+    const layers: LayerView[] = p.layers.map((l) => ({
+      id: l.id,
+      title: l.title[locale],
+      components: l.components.map((c) => ({ name: c.name, note: c.note?.[locale] })),
+    }));
     return {
       slug: p.slug,
       title: p.title[locale],
@@ -82,6 +101,9 @@ export function projectViews(locale: Locale): ProjectView[] {
       stack: p.stack,
       links: p.links,
       team: p.team?.[locale],
+      layers,
+      plan: planFor(layers, true),
+      media: p.media.map((m) => ({ src: m.src, alt: m.alt[locale], credit: m.credit })),
     };
   });
 }

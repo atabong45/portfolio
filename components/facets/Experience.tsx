@@ -2,7 +2,9 @@
 
 import { usePathname } from 'next/navigation';
 import { useCallback, useEffect, useLayoutEffect, useMemo, useRef } from 'react';
+import { AnomalyOpening } from '@/components/opening/AnomalyOpening';
 import { PrismStage } from '@/components/prism/PrismStage';
+import { Blueprint } from '@/components/xray/Blueprint';
 import type { PrismFacet } from '@/components/prism/PrismScene';
 import type { FacetId } from '@/content/schema';
 import { orderProjects, tintVar } from '@/lib/facet';
@@ -29,8 +31,13 @@ export type ExperienceLabels = {
   status: Record<ProjectView['status'], string>;
   code: string;
   demo: string;
+  open: string;
   stageCaption: string;
+  skip: string;
+  openingLabel: string;
 };
+
+export type HeroNote = { label: string; value: string };
 
 type Props = {
   initialFacet: FacetId | null;
@@ -41,6 +48,9 @@ type Props = {
   links: { projects: string; allProjects: string; cv: string; contact: string; quickRead: string };
   titles: Record<FacetId | 'white', string>;
   labels: ExperienceLabels;
+  /** Annotations révélées par la radiographie sur l'en-tête. */
+  notes: HeroNote[];
+  projectPaths: Record<string, string>;
 };
 
 const LEVEL_RANK: Record<FacetView['level'], number> = { coeur: 0, signature: 1, levier: 2, reflexe: 3 };
@@ -54,7 +64,7 @@ function isTyping(target: EventTarget | null): boolean {
  * Accueil orienté par une facette. La facette vit dans l'URL : chaque vue est une page statique lisible sans JS ;
  * avec JS, changer de facette met à jour l'URL (history.pushState) sans recharger, ce qui garde le prisme monté.
  */
-export function Experience({ initialFacet, facets, white, projects, identity, links, titles, labels }: Props) {
+export function Experience({ initialFacet, facets, white, projects, identity, links, titles, labels, notes, projectPaths }: Props) {
   const pathname = usePathname();
   // L'URL est la source de vérité ; au premier rendu serveur, la facette de la page statique.
   const fromPath = pathname ? facetFromPath(pathname) : undefined;
@@ -104,6 +114,13 @@ export function Experience({ initialFacet, facets, white, projects, identity, li
   // Titre du document synchronisé avec la facette (y compris retour arrière).
   useEffect(() => {
     document.title = titles[facet ?? 'white'];
+    try {
+      // Mémorisé pour ouvrir le bon onglet « Lu sous l'angle… » sur les fiches projet.
+      if (facet) sessionStorage.setItem('lastFacet', facet);
+      else sessionStorage.removeItem('lastFacet');
+    } catch {
+      /* stockage indisponible */
+    }
   }, [facet, titles]);
 
   // Liens de facette partout dans la page (sélecteur, en-tête, spectre) : interceptés sans rechargement.
@@ -183,9 +200,10 @@ export function Experience({ initialFacet, facets, white, projects, identity, li
 
   return (
     <div ref={root} data-facet={facet ?? 'white'}>
+      <AnomalyOpening skip={labels.skip} label={labels.openingLabel} />
       <section className="hero" aria-labelledby="hero-hook">
         <div className="shell hero-grid">
-          <div className="hero-text">
+          <div className="hero-text xray">
             <p className="mono hero-name">{identity.name}</p>
             <p className="hero-title">{identity.title}</p>
             <h1 className="hero-hook" id="hero-hook">
@@ -240,6 +258,20 @@ export function Experience({ initialFacet, facets, white, projects, identity, li
                 ))}
               </ul>
             </nav>
+
+            <div className="xray-plan hero-plan" inert>
+              <p className="mono hero-name">{identity.name}</p>
+              <p className="hero-title">{identity.title}</p>
+              <p className="hero-hook">{identity.hook}</p>
+              <ul className="hero-notes">
+                {notes.map((n, i) => (
+                  <li key={n.label} style={{ ['--row' as string]: i }}>
+                    <span className="note-label">{n.label}</span>
+                    <span className="note-value">{n.value}</span>
+                  </li>
+                ))}
+              </ul>
+            </div>
           </div>
 
           <div className="hero-stage">
@@ -326,7 +358,7 @@ export function Experience({ initialFacet, facets, white, projects, identity, li
             const weight = facet ? p.weights[facet] : 1;
             const reading = facet ? p.readings[facet] : undefined;
             return (
-              <li key={p.slug} className="card corners" data-flip-id={p.slug} data-rank={i} data-weight={weight}>
+              <li key={p.slug} className="card corners xray" data-flip-id={p.slug} data-rank={i} data-weight={weight}>
                 <div className="card-top mono">
                   <span>
                     {labels.status[p.status]} · {p.period}
@@ -340,7 +372,11 @@ export function Experience({ initialFacet, facets, white, projects, identity, li
                     ))}
                   </span>
                 </div>
-                <h3 className="card-title">{p.title}</h3>
+                <h3 className="card-title">
+                  <a href={projectPaths[p.slug]} className="card-link">
+                    {p.title}
+                  </a>
+                </h3>
                 <p className="card-one">{p.oneLiner}</p>
                 {reading && current && (
                   <p className="card-reading">
@@ -363,20 +399,24 @@ export function Experience({ initialFacet, facets, white, projects, identity, li
                   </dl>
                 )}
                 <p className="mono faint">{p.stack.join(' · ')}</p>
-                {(p.links.code?.length || p.links.demo) && (
-                  <p className="card-links">
-                    {p.links.code?.[0] && (
-                      <a className="link" href={p.links.code[0]} rel="noopener">
-                        {labels.code} ↗
-                      </a>
-                    )}
-                    {p.links.demo && (
-                      <a className="link" href={p.links.demo} rel="noopener">
-                        {labels.demo} ↗
-                      </a>
-                    )}
-                  </p>
-                )}
+                <p className="card-links">
+                  <a className="link" href={projectPaths[p.slug]}>
+                    {labels.open} →
+                  </a>
+                  {p.links.code?.[0] && (
+                    <a className="link" href={p.links.code[0]} rel="noopener">
+                      {labels.code} ↗
+                    </a>
+                  )}
+                  {p.links.demo && (
+                    <a className="link" href={p.links.demo} rel="noopener">
+                      {labels.demo} ↗
+                    </a>
+                  )}
+                </p>
+                <div className="xray-plan card-plan" inert>
+                  <Blueprint plan={p.plan} />
+                </div>
               </li>
             );
           })}
