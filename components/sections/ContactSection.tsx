@@ -8,7 +8,7 @@ export async function ContactSection({ locale }: { locale: Locale }) {
   return (
     <section id="contact" className="section shell" aria-labelledby="contact-title">
       <header className="section-head">
-        <p className="mono coord">A · 04</p>
+        <p className="mono coord">A · 05</p>
         <h2 id="contact-title" className="section-title display">
           {t('contactTitle')}
         </h2>

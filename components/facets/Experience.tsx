@@ -1,18 +1,18 @@
 'use client';
 
 import { usePathname } from 'next/navigation';
-import { useCallback, useEffect, useLayoutEffect, useMemo, useRef } from 'react';
+import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, type ReactNode } from 'react';
 import { AnomalyOpening } from '@/components/opening/AnomalyOpening';
 import { PrismStage } from '@/components/prism/PrismStage';
-import { Blueprint } from '@/components/xray/Blueprint';
 import type { PrismFacet } from '@/components/prism/PrismScene';
 import type { FacetId } from '@/content/schema';
-import { orderProjects, tintVar } from '@/lib/facet';
+import { tintVar } from '@/lib/facet';
 import { loadMotion, motionReady, prefersReducedMotion } from '@/lib/motion';
 import { facetFromPath } from '@/lib/paths';
 import { useUi } from '@/lib/store';
-import type { FacetView, ProjectView, WhiteLightView } from '@/lib/view';
+import type { FigureView, WhiteLightView } from '@/lib/view';
 
+/** Libellés de l'en-tête seulement : le spectre et les projets sont des composants serveur (aucune donnée en double côté client). */
 export type ExperienceLabels = {
   selector: string;
   selectorHint: string;
@@ -20,18 +20,6 @@ export type ExperienceLabels = {
   cvCta: string;
   contactCta: string;
   proofs: string;
-  spectrumTitle: string;
-  spectrumIntro: string;
-  levels: Record<FacetView['level'], string>;
-  tools: string;
-  projectsTitle: string;
-  projectsIntro: string;
-  projectsAll: string;
-  readingAs: string;
-  status: Record<ProjectView['status'], string>;
-  code: string;
-  demo: string;
-  open: string;
   stageCaption: string;
   skip: string;
   openingLabel: string;
@@ -39,32 +27,57 @@ export type ExperienceLabels = {
 
 export type HeroNote = { label: string; value: string };
 
+/** Ce dont l'en-tête a besoin d'une facette : ni principe, ni outils, ni points forts (rendus côté serveur). */
+export type HeroFacet = {
+  id: FacetId;
+  path: string;
+  face: number;
+  spectrum: number;
+  label: string;
+  subtitle: string;
+  proofs: FigureView[];
+};
+
 type Props = {
   initialFacet: FacetId | null;
-  facets: FacetView[];
+  facets: HeroFacet[];
   white: WhiteLightView;
-  projects: ProjectView[];
   identity: { name: string; title: string; hook: string };
-  links: { projects: string; allProjects: string; cv: string; contact: string; quickRead: string };
+  links: { projects: string; cv: string; contact: string; quickRead: string };
   titles: Record<FacetId | 'white', string>;
   labels: ExperienceLabels;
   /** Annotations révélées par la radiographie sur l'en-tête. */
   notes: HeroNote[];
-  projectPaths: Record<string, string>;
+  /** Ordre des projets (slugs) pour chaque vue : appliqué au DOM serveur sans le réhydrater. */
+  orders: Record<FacetId | 'white', string[]>;
+  /** Sections rendues côté serveur (spectre, projets). */
+  children: ReactNode;
 };
-
-const LEVEL_RANK: Record<FacetView['level'], number> = { coeur: 0, signature: 1, levier: 2, reflexe: 3 };
 
 function isTyping(target: EventTarget | null): boolean {
   const el = target as HTMLElement | null;
   return !!el && (el.isContentEditable || ['INPUT', 'TEXTAREA', 'SELECT'].includes(el.tagName));
 }
 
+/** Réordonne les cartes du DOM serveur (rang, extras repliés) selon l'ordre de la vue. */
+function applyOrder(root: HTMLElement, slugs: string[]) {
+  const grid = root.querySelector<HTMLElement>('.project-grid');
+  if (!grid) return;
+  const limit = Number(grid.dataset.limit ?? slugs.length);
+  slugs.forEach((slug, i) => {
+    const li = grid.querySelector<HTMLElement>(`[data-flip-id="${slug}"]`);
+    if (!li) return;
+    li.dataset.rank = String(i);
+    li.dataset.extra = String(i >= limit);
+    grid.appendChild(li);
+  });
+}
+
 /**
  * Accueil orienté par une facette. La facette vit dans l'URL : chaque vue est une page statique lisible sans JS ;
  * avec JS, changer de facette met à jour l'URL (history.pushState) sans recharger, ce qui garde le prisme monté.
  */
-export function Experience({ initialFacet, facets, white, projects, identity, links, titles, labels, notes, projectPaths }: Props) {
+export function Experience({ initialFacet, facets, white, identity, links, titles, labels, notes, orders, children }: Props) {
   const pathname = usePathname();
   // L'URL est la source de vérité ; au premier rendu serveur, la facette de la page statique.
   const fromPath = pathname ? facetFromPath(pathname) : undefined;
@@ -76,13 +89,8 @@ export function Experience({ initialFacet, facets, white, projects, identity, li
   const root = useRef<HTMLDivElement>(null);
 
   const current = facet ? facets.find((f) => f.id === facet)! : null;
-  const ordered = useMemo(() => orderProjects(projects, facet), [projects, facet]);
   const prismFacets: PrismFacet[] = useMemo(
     () => facets.map((f) => ({ id: f.id, face: f.face, spectrum: f.spectrum, label: f.label, color: tintVar(f.id) })),
-    [facets],
-  );
-  const bands = useMemo(
-    () => [...facets].sort((a, b) => LEVEL_RANK[a.level] - LEVEL_RANK[b.level] || a.face - b.face),
     [facets],
   );
 
@@ -156,19 +164,22 @@ export function Experience({ initialFacet, facets, white, projects, identity, li
     return () => window.removeEventListener('keydown', onKey);
   }, [navigate, facets, links.quickRead]);
 
-  // Animations du changement de facette (jamais au premier affichage).
+  // Changement de facette : le DOM serveur des projets est réordonné à la main (jamais réhydraté), puis animé.
   useLayoutEffect(() => {
     if (previous.current === facet) return;
     previous.current = facet;
-    const m = motionReady();
     const state = flipState.current;
     flipState.current = null;
-    if (!m || prefersReducedMotion() || tier === 't' || !root.current) return;
+    const rootEl = root.current;
+    if (!rootEl) return;
+    applyOrder(rootEl, orders[facet ?? 'white']);
+    const m = motionReady();
+    if (!m || prefersReducedMotion() || tier === 't') return;
     const { gsap, Flip, SplitText } = m;
     if (state) {
       Flip.from(state, { duration: 0.7, ease: 'power2.inOut', absolute: false, simple: true });
     }
-    const sub = root.current.querySelector<HTMLElement>('.hero-sub-text');
+    const sub = rootEl.querySelector<HTMLElement>('.hero-sub-text');
     if (sub) {
       const split = SplitText.create(sub, { type: 'words' });
       gsap.from(split.words, {
@@ -180,8 +191,8 @@ export function Experience({ initialFacet, facets, white, projects, identity, li
         onComplete: () => split.revert(),
       });
     }
-    gsap.from(root.current.querySelectorAll('.proof'), { opacity: 0, y: 8, duration: 0.5, ease: 'expo.out', stagger: 0.06 });
-  }, [facet, tier]);
+    gsap.from(rootEl.querySelectorAll('.proof'), { opacity: 0, y: 8, duration: 0.5, ease: 'expo.out', stagger: 0.06 });
+  }, [facet, tier, orders]);
 
   const proofs = current ? current.proofs : white.proofs;
   const lead = current ? current.label : white.label;
@@ -291,137 +302,7 @@ export function Experience({ initialFacet, facets, white, projects, identity, li
         </div>
       </section>
 
-      <section id="spectre" className="section shell" aria-labelledby="spectre-title">
-        <header className="section-head">
-          <p className="mono coord">A · 01</p>
-          <h2 id="spectre-title" className="section-title display">
-            {labels.spectrumTitle}
-          </h2>
-          <p className="dim">{labels.spectrumIntro}</p>
-        </header>
-        <ul className="bands">
-          {bands.map((f) => (
-            <li
-              key={f.id}
-              className="band"
-              data-active={facet === f.id}
-              data-dim={facet !== null && facet !== f.id}
-              style={{ ['--sw' as string]: tintVar(f.id) }}
-            >
-              <span className="band-bar" aria-hidden="true" />
-              <div className="band-name">
-                <span className="mono faint">{labels.levels[f.level]}</span>
-                <a href={f.path} data-facet-link={f.id} className="link" aria-current={facet === f.id ? 'page' : undefined}>
-                  {f.label}
-                </a>
-              </div>
-              <div>
-                <p className="band-principle">{f.principle}</p>
-                <ul className="band-highlights">
-                  {f.highlights.map((h) => (
-                    <li key={h}>{h}</li>
-                  ))}
-                </ul>
-              </div>
-              <div>
-                <p className="mono faint" style={{ marginBottom: 10 }}>
-                  {labels.tools}
-                </p>
-                <ul className="band-tools">
-                  {f.tools.map((t) => (
-                    <li key={t} className="tag">
-                      {t}
-                    </li>
-                  ))}
-                </ul>
-              </div>
-            </li>
-          ))}
-        </ul>
-      </section>
-
-      <section id="projets" className="section shell" aria-labelledby="projets-title">
-        <header className="section-head">
-          <p className="mono coord">A · 02</p>
-          <h2 id="projets-title" className="section-title display">
-            {labels.projectsTitle}
-          </h2>
-          <p className="dim">
-            {labels.projectsIntro}{' '}
-            <a className="link" href={links.allProjects} style={{ color: 'var(--color-paper)' }}>
-              {labels.projectsAll} →
-            </a>
-          </p>
-        </header>
-        <ul className="project-grid">
-          {ordered.map((p, i) => {
-            const weight = facet ? p.weights[facet] : 1;
-            const reading = facet ? p.readings[facet] : undefined;
-            return (
-              <li key={p.slug} className="card corners xray" data-flip-id={p.slug} data-rank={i} data-weight={weight}>
-                <div className="card-top mono">
-                  <span>
-                    {labels.status[p.status]} · {p.period}
-                  </span>
-                  <span className="weights" aria-hidden="true">
-                    {facets.map((f) => (
-                      <i
-                        key={f.id}
-                        style={{ height: `${Math.max(p.weights[f.id], 0.25) * 33}%`, ['--sw' as string]: tintVar(f.id), opacity: facet && facet !== f.id ? 0.3 : 0.9 }}
-                      />
-                    ))}
-                  </span>
-                </div>
-                <h3 className="card-title">
-                  <a href={projectPaths[p.slug]} className="card-link">
-                    {p.title}
-                  </a>
-                </h3>
-                <p className="card-one">{p.oneLiner}</p>
-                {reading && current && (
-                  <p className="card-reading">
-                    <span className="mono">{labels.readingAs.replace('{facet}', current.label)}</span>
-                    {reading}
-                  </p>
-                )}
-                {p.keyFigures.length > 0 && (
-                  <dl className="card-figures">
-                    {p.keyFigures.map((k) => (
-                      <div className="card-figure" key={k.value + k.label}>
-                        <dt>
-                          <b>{k.value}</b>
-                        </dt>
-                        <dd>
-                          <span>{k.label}</span>
-                        </dd>
-                      </div>
-                    ))}
-                  </dl>
-                )}
-                <p className="mono faint">{p.stack.join(' · ')}</p>
-                <p className="card-links">
-                  <a className="link" href={projectPaths[p.slug]}>
-                    {labels.open} →
-                  </a>
-                  {p.links.code?.[0] && (
-                    <a className="link" href={p.links.code[0]} rel="noopener">
-                      {labels.code} ↗
-                    </a>
-                  )}
-                  {p.links.demo && (
-                    <a className="link" href={p.links.demo} rel="noopener">
-                      {labels.demo} ↗
-                    </a>
-                  )}
-                </p>
-                <div className="xray-plan card-plan" inert>
-                  <Blueprint plan={p.plan} />
-                </div>
-              </li>
-            );
-          })}
-        </ul>
-      </section>
+      {children}
     </div>
   );
 }

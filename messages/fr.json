@@ -41,15 +41,16 @@
     },
     "tools": "Outils pratiqués",
     "projectsTitle": "Projets",
-    "projectsIntro": "Ordonnés selon l’angle choisi.",
-    "projectsAll": "Tous les projets",
+    "projectsIntro": "Ordonnés selon l’angle choisi ; les autres sont dans l’index.",
+    "projectsAll": "Tous les projets ({count})",
     "readingAs": "Lu sous l’angle {facet}",
     "status": {
       "production": "En production",
       "recherche": "Recherche",
       "academique": "Académique",
       "personnel": "Personnel",
-      "termine": "Terminé, non déployé"
+      "termine": "Terminé, non déployé",
+      "stage": "Stage"
     },
     "code": "Code",
     "demo": "Site",
@@ -93,7 +94,11 @@
   },
   "projects": {
     "title": "Projets",
-    "intro": "Chaque projet est noté selon sa pertinence pour chacune des six facettes."
+    "intro": "Chaque projet est noté selon sa pertinence pour chacune des six facettes.",
+    "filter": "Filtrer par angle",
+    "all": "Tous",
+    "count": "{count} projets",
+    "archives": "Archives"
   },
   "quickRead": {
     "title": "Lecture rapide",
@@ -123,10 +128,23 @@
     "next": "Projet suivant",
     "keyFigures": "Chiffres clés",
     "credit": "Image d’illustration · {credit}",
-    "metaTitle": "{project} · Projets · Stéphane Atabong"
+    "metaTitle": "{project} · Projets · Stéphane Atabong",
+    "problem": "Le problème",
+    "work": "Ce que j’ai fait",
+    "decisions": "Décisions clés",
+    "choice": "Choix",
+    "why": "Raison",
+    "results": "Résultats",
+    "limits": "Limites",
+    "team": "Équipe"
   },
   "opening": {
     "skip": "Passer",
     "label": "anomalie isolée · profondeur {depth}"
+  },
+  "method": {
+    "title": "Comment je conçois",
+    "intro": "Six étapes, chacune prouvée par un projet.",
+    "proof": "Preuve"
   }
 }

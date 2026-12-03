@@ -5,12 +5,14 @@ import { notFound } from 'next/navigation';
 import { getTranslations, setRequestLocale } from 'next-intl/server';
 import { ExplodedView } from '@/components/exploded/ExplodedView';
 import { ReadingTabs, type Reading } from '@/components/projects/ReadingTabs';
+import { JsonLd } from '@/components/ui/JsonLd';
 import { Blueprint } from '@/components/xray/Blueprint';
 import { projects as allProjects } from '@/content';
 import { LOCALES, type Locale } from '@/content/schema';
 import { orderProjects, tintVar } from '@/lib/facet';
 import { projectPath, routePath } from '@/lib/paths';
-import { facetViews, planFor, projectViews } from '@/lib/view';
+import { projectJsonLd } from '@/lib/seo';
+import { facetViews, planFor, projectDetail, projectViews } from '@/lib/view';
 
 export const dynamicParams = false;
 
@@ -35,7 +37,7 @@ export async function generateMetadata({ params }: Params): Promise<Metadata> {
   };
 }
 
-/** Gabarit de fiche projet (passe 2). Les sections rédigées (problème, décisions, résultats) arrivent en passe 3. */
+/** Fiche projet : en-tête, plan, vue éclatée, lectures par angle, puis problème, travail, décisions, résultats et limites. */
 export default async function ProjectPage({ params }: Params) {
   const { locale, slug } = (await params) as { locale: Locale; slug: string };
   const ordered = orderProjects(projectViews(locale), null);
@@ -50,6 +52,8 @@ export default async function ProjectPage({ params }: Params) {
   const next = ordered[(index + 1) % ordered.length]!;
   const plan = planFor(p.layers, false, p.title);
   const media = p.media[0];
+  const detail = projectDetail(locale, slug)!;
+  const ld = projectJsonLd(locale, slug);
 
   const readings: Reading[] = facets
     .filter((f) => p.readings[f.id])
@@ -58,6 +62,7 @@ export default async function ProjectPage({ params }: Params) {
 
   return (
     <article className="project">
+      {ld && <JsonLd data={ld} />}
       <div className="page shell" style={{ paddingBottom: 0 }}>
         <nav className="mono faint breadcrumb" aria-label={t('breadcrumb')}>
           <Link href={routePath(locale, '/projets')} className="link">
@@ -68,7 +73,8 @@ export default async function ProjectPage({ params }: Params) {
 
         <header className="project-head">
           <p className="mono coord">
-            B · 01 · {te(`status.${p.status}`)} · {p.period}
+            B · 01 · {te(`status.${p.status}`)}
+            {p.period ? ` · ${p.period}` : ''}
           </p>
           <h1 className="project-title display">{p.title}</h1>
           <p className="project-lead">{p.oneLiner}</p>
@@ -162,6 +168,47 @@ export default async function ProjectPage({ params }: Params) {
             ))}
           </ol>
         </details>
+      </section>
+
+      <section className="shell section proj-body" aria-label={p.title} style={{ paddingTop: 0 }}>
+        <div className="proj-block">
+          <h2 className="mono">{t('problem')}</h2>
+          <p>{detail.problem}</p>
+        </div>
+        <div className="proj-block">
+          <h2 className="mono">{t('work')}</h2>
+          <p>{detail.work}</p>
+        </div>
+        {detail.decisions.length > 0 && (
+          <div className="proj-block">
+            <h2 className="mono">{t('decisions')}</h2>
+            <div className="decisions">
+              {detail.decisions.map((d) => (
+                <div className="decision" key={d.title}>
+                  <h3>{d.title}</h3>
+                  <dl>
+                    <dt className="mono">{t('choice')}</dt>
+                    <dd>{d.choice}</dd>
+                    <dt className="mono">{t('why')}</dt>
+                    <dd>{d.why}</dd>
+                  </dl>
+                </div>
+              ))}
+            </div>
+          </div>
+        )}
+        {detail.results && (
+          <div className="proj-block">
+            <h2 className="mono">{t('results')}</h2>
+            <p>{detail.results}</p>
+          </div>
+        )}
+        {detail.limits && (
+          <div className="proj-block">
+            <h2 className="mono">{t('limits')}</h2>
+            <p>{detail.limits}</p>
+          </div>
+        )}
       </section>
 
       <nav className="shell next-project" aria-label={t('next')}>

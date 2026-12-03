@@ -36,6 +36,12 @@ jobs:
           NEXT_TELEMETRY_DISABLED: 1
       - name: Budgets JS
         run: npm run size
+      - name: Budgets Lighthouse (mobile simulé, bloquants)
+        run: |
+          npx next start -p 3000 > /tmp/next.log 2>&1 &
+          curl --retry 30 --retry-connrefused --retry-delay 1 -sf http://localhost:3000/ > /dev/null
+          npm run lighthouse
+          kill %1
       - name: Navigateurs Playwright
         run: npx playwright install --with-deps chromium webkit
       - name: Tests de bout en bout et accessibilité

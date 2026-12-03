@@ -1,6 +1,7 @@
 import type { Metadata } from 'next';
 import { getTranslations, setRequestLocale } from 'next-intl/server';
-import type { Locale } from '@/content/schema';
+import { ProjectsFilter } from '@/components/projects/ProjectsFilter';
+import { FACET_IDS, type Locale } from '@/content/schema';
 import { orderProjects, tintVar } from '@/lib/facet';
 import { projectPath, routePath } from '@/lib/paths';
 import { facetViews, projectViews } from '@/lib/view';
@@ -14,7 +15,7 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: s
   };
 }
 
-/** Index des projets. Version de fondation : les fiches détaillées et la vue éclatée arrivent aux passes 2 et 3. */
+/** Index de tous les projets, filtrable par angle (conception 3.1). */
 export default async function ProjectsPage({ params }: { params: Promise<{ locale: string }> }) {
   const { locale } = (await params) as { locale: Locale };
   setRequestLocale(locale);
@@ -30,12 +31,28 @@ export default async function ProjectsPage({ params }: { params: Promise<{ local
         <h1 className="section-title display">{t('title')}</h1>
         <p className="dim">{t('intro')}</p>
       </header>
-      <ul className="project-grid">
+      <ProjectsFilter
+        facets={facets.map((f) => ({ id: f.id, label: f.label, tint: tintVar(f.id) }))}
+        label={t('filter')}
+        all={t('all')}
+        targetId="projects-root"
+      />
+      <p className="mono proj-count" aria-live="polite">
+        {t('count', { count: projects.length })}
+      </p>
+      <div id="projects-root">
+      <ul className="project-grid projects-index">
         {projects.map((p) => (
-          <li key={p.slug} className="card corners" id={p.slug}>
+          <li
+            key={p.slug}
+            className="card corners"
+            id={p.slug}
+            {...Object.fromEntries(FACET_IDS.map((f) => [`data-w-${f}`, p.weights[f]]))}
+          >
             <div className="card-top mono">
               <span>
-                {te(`status.${p.status}`)} · {p.period}
+                {te(`status.${p.status}`)}
+                {p.period ? ` · ${p.period}` : ''}
               </span>
             </div>
             <h2 className="card-title">
@@ -74,6 +91,7 @@ export default async function ProjectsPage({ params }: { params: Promise<{ local
           </li>
         ))}
       </ul>
+      </div>
     </div>
   );
 }

@@ -16,6 +16,8 @@
     "test:e2e": "playwright test",
     "check:content": "vitest run tests/unit/content.test.ts",
     "size": "node scripts/js-budget.mjs",
+    "lighthouse": "node scripts/lighthouse.mjs",
+    "check:links": "node scripts/check-links.mjs",
     "ci": "npm run lint && npm run typecheck && npm test && npm run build && npm run size"
   },
   "dependencies": {
@@ -39,8 +41,10 @@
     "@types/react": "^19.3.3",
     "@types/react-dom": "^19.3.0",
     "@types/three": "^0.187.0",
+    "chrome-launcher": "^1.2.3",
     "eslint": "^9.39.5",
     "eslint-config-next": "^16.5.0",
+    "lighthouse": "^13.7.0",
     "sharp": "^0.35.6",
     "tailwindcss": "^4.3.5",
     "typescript": "^6.0.3",

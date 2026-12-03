@@ -41,15 +41,16 @@
     },
     "tools": "Tools in use",
     "projectsTitle": "Projects",
-    "projectsIntro": "Ordered by the chosen angle.",
-    "projectsAll": "All projects",
+    "projectsIntro": "Ordered by the chosen angle; the rest are in the index.",
+    "projectsAll": "All projects ({count})",
     "readingAs": "Seen through {facet}",
     "status": {
       "production": "In production",
       "recherche": "Research",
       "academique": "Academic",
       "personnel": "Personal",
-      "termine": "Finished, not deployed"
+      "termine": "Finished, not deployed",
+      "stage": "Internship"
     },
     "code": "Code",
     "demo": "Website",
@@ -93,7 +94,11 @@
   },
   "projects": {
     "title": "Projects",
-    "intro": "Each project is weighted by its relevance to each of the six facets."
+    "intro": "Each project is weighted by its relevance to each of the six facets.",
+    "filter": "Filter by angle",
+    "all": "All",
+    "count": "{count} projects",
+    "archives": "Archive"
   },
   "quickRead": {
     "title": "Quick read",
@@ -123,10 +128,23 @@
     "next": "Next project",
     "keyFigures": "Key figures",
     "credit": "Illustrative image · {credit}",
-    "metaTitle": "{project} · Projects · Stéphane Atabong"
+    "metaTitle": "{project} · Projects · Stéphane Atabong",
+    "problem": "The problem",
+    "work": "What I did",
+    "decisions": "Key decisions",
+    "choice": "Choice",
+    "why": "Reason",
+    "results": "Results",
+    "limits": "Limits",
+    "team": "Team"
   },
   "opening": {
     "skip": "Skip",
     "label": "anomaly isolated · depth {depth}"
+  },
+  "method": {
+    "title": "How I design",
+    "intro": "Six steps, each backed by a project.",
+    "proof": "Proof"
   }
 }

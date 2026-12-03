@@ -7,7 +7,21 @@ import { assistantRag } from './projects/assistant-rag';
 import { busStation } from './projects/bus-station';
 import { ceSite } from './projects/ce-site';
 import { makora } from './projects/makora';
-import { FACET_IDS, facetSchema, profileSchema, projectSchema, timelineSchema, whiteLightSchema } from './schema';
+import { unity } from './projects/unity';
+import { odooAuditor } from './projects/odoo-migration-auditor';
+import { andjeun } from './projects/andjeun-etl';
+import { traficReseau } from './projects/classification-trafic-reseau';
+import { imgproc } from './projects/imgproc';
+import { umlJava } from './projects/uml-vers-java';
+import { imagerieMedicale } from './projects/imagerie-medicale';
+import { smaNettoyage } from './projects/sma-nettoyage';
+import { agenceVoyage } from './projects/agence-voyage';
+import { simulationMl } from './projects/simulation-ml';
+import { tableauDeBord } from './projects/tableau-de-bord';
+import { carteBassins } from './projects/carte-bassins';
+import { ecommerceMoodle } from './projects/e-commerce-moodle';
+import { FACET_IDS, facetSchema, methodSchema, profileSchema, projectSchema, timelineSchema, whiteLightSchema } from './schema';
+import { method as rawMethod } from './method';
 import { timeline as rawTimeline } from './timeline';
 
 /**
@@ -32,5 +46,25 @@ const projectsSchema = z.array(projectSchema).superRefine((list, ctx) => {
 export const profile = profileSchema.parse(rawProfile);
 export const facets = facetsSchema.parse(rawFacets);
 export const whiteLight = whiteLightSchema.parse(rawWhiteLight);
-export const projects = projectsSchema.parse([makora, agtAssist, assistantRag, busStation, ceSite]);
+export const projects = projectsSchema.parse([
+    makora,
+    agtAssist,
+    assistantRag,
+    busStation,
+    unity,
+    odooAuditor,
+    andjeun,
+    traficReseau,
+    imgproc,
+    umlJava,
+    imagerieMedicale,
+    smaNettoyage,
+    agenceVoyage,
+    simulationMl,
+    tableauDeBord,
+    carteBassins,
+    ecommerceMoodle,
+    ceSite,
+  ]);
 export const timeline = timelineSchema.parse(rawTimeline);
+export const method = methodSchema.parse(rawMethod);
