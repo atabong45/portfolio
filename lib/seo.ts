@@ -51,3 +51,19 @@ export function projectJsonLd(locale: Locale, slug: string) {
     ...(p.links.code?.[0] ? { sameAs: p.links.code } : {}),
   };
 }
+
+/** Description de page : assemble des phrases jusqu'à une longueur utile pour un extrait de recherche (70 à 160 caractères). */
+export function fitDescription(parts: string[], max = 160, min = 70): string {
+  let out = '';
+  for (const part of parts) {
+    const next = out ? `${out} ${part}` : part;
+    if (next.length <= max) out = next;
+    else if (out.length >= min) break;
+    else {
+      const cut = next.slice(0, max - 1);
+      out = `${cut.slice(0, Math.max(cut.lastIndexOf(' '), min))}…`;
+      break;
+    }
+  }
+  return out;
+}

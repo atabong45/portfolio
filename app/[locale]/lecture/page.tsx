@@ -12,6 +12,7 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: s
   const t = await getTranslations({ locale, namespace: 'meta' });
   return {
     title: t('quickReadTitle'),
+    description: t('quickReadDescription'),
     alternates: { canonical: routePath(locale, '/lecture'), languages: { fr: routePath('fr', '/lecture'), en: routePath('en', '/lecture') } },
   };
 }

@@ -11,7 +11,7 @@ import { projects as allProjects } from '@/content';
 import { LOCALES, type Locale } from '@/content/schema';
 import { orderProjects, tintVar } from '@/lib/facet';
 import { projectPath, routePath } from '@/lib/paths';
-import { projectJsonLd } from '@/lib/seo';
+import { projectJsonLd, fitDescription } from '@/lib/seo';
 import { facetViews, planFor, projectDetail, projectViews } from '@/lib/view';
 
 export const dynamicParams = false;
@@ -29,7 +29,7 @@ export async function generateMetadata({ params }: Params): Promise<Metadata> {
   const t = await getTranslations({ locale, namespace: 'project' });
   return {
     title: t('metaTitle', { project: p.title }),
-    description: p.oneLiner,
+    description: fitDescription([p.oneLiner, p.role]),
     alternates: {
       canonical: projectPath(locale, slug),
       languages: { fr: projectPath('fr', slug), en: projectPath('en', slug) },
