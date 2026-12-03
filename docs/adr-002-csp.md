@@ -7,6 +7,7 @@ Une CSP à nonce exige un nonce par requête, donc un rendu dynamique de chaque 
 
 ## Décision
 - `script-src 'self' 'unsafe-inline'` (sans `'unsafe-eval'` en production), tout le reste verrouillé : `default-src 'self'`, `connect-src 'self'`, `img-src 'self' data: blob: https://images.unsplash.com`, `object-src 'none'`, `base-uri 'self'`, `form-action 'self'`, `frame-ancestors 'none'`.
+- Pas de `upgrade-insecure-requests` : Vercel ne sert que du HTTPS (avec HSTS), et Safari applique cette directive à `localhost`, ce qui casse les tests et l'aperçu local.
 - En-têtes complémentaires : `X-Content-Type-Options`, `Referrer-Policy`, `X-Frame-Options`, `Cross-Origin-Opener-Policy`, `Permissions-Policy`. HSTS est fourni par Vercel.
 - Aucun contenu tiers exécutable, aucun formulaire, aucun secret côté navigateur ; la seule surface dynamique (assistant, passe 4) valide ses entrées côté serveur.
 
