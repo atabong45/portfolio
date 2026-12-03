@@ -23,6 +23,9 @@ const TEXT = {
     privacy: 'Confidentialité',
     privacyBody:
       'Ce site ne dépose aucun cookie de suivi. Un réglage d’affichage (niveau d’expérience) peut être conservé dans le stockage local de votre navigateur ; il ne quitte pas votre appareil.',
+    assistant: 'Assistant du portfolio',
+    assistantBody:
+      'Les questions posées dans le champ libre de l’assistant sont envoyées, le temps d’une réponse, à un modèle de langage fourni par Google (API Gemini). Ce site ne conserve pas vos messages : seuls des compteurs techniques (nombre d’appels, durée, statut) sont journalisés. Pour les visiteurs de l’Union européenne, de l’Espace économique européen, de la Suisse et du Royaume-Uni, le champ libre est désactivé et l’assistant ne propose que des questions préécrites, sans aucun envoi à ce modèle.',
     code: 'Code source',
     codeBody: 'Le code de ce site est public : ',
   },
@@ -34,6 +37,9 @@ const TEXT = {
     privacy: 'Privacy',
     privacyBody:
       'This site sets no tracking cookies. A display setting (experience level) may be kept in your browser’s local storage; it never leaves your device.',
+    assistant: 'Portfolio assistant',
+    assistantBody:
+      'Questions typed in the assistant’s free-text field are sent, for the time of one answer, to a language model provided by Google (Gemini API). This site does not keep your messages: only technical counters (number of calls, duration, status) are logged. For visitors in the European Union, the European Economic Area, Switzerland and the United Kingdom, the free-text field is disabled and the assistant only offers pre-written questions, with nothing sent to that model.',
     code: 'Source code',
     codeBody: 'The code of this site is public: ',
   },
@@ -60,6 +66,8 @@ export default async function Legal({ params }: { params: Promise<{ locale: stri
         <p>{x.hostBody}</p>
         <h2>{x.privacy}</h2>
         <p>{x.privacyBody}</p>
+        <h2>{x.assistant}</h2>
+        <p>{x.assistantBody}</p>
         <h2>{x.code}</h2>
         <p>
           {x.codeBody}

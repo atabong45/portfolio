@@ -146,5 +146,31 @@
     "title": "Comment je conçois",
     "intro": "Six étapes, chacune prouvée par un projet.",
     "proof": "Preuve"
+  },
+  "assistant": {
+    "launch": "Ouvrir l’assistant du portfolio",
+    "tip": "Une question ?",
+    "title": "Assistant du portfolio",
+    "close": "Fermer l’assistant",
+    "intro": "Posez une question sur Stéphane, ses projets ou ce site, ou choisissez une question ci-dessous.",
+    "suggested": "Questions suggérées",
+    "placeholder": "Votre question…",
+    "send": "Envoyer",
+    "counter": "{n} / {max}",
+    "thinking": "L’assistant écrit…",
+    "presetOnly": "Pour une autre question, écrivez à Stéphane :",
+    "you": "Vous",
+    "assistant": "Assistant",
+    "unknown": "Cette information n’est pas sur le site.",
+    "wait": "Un instant avant le prochain message.",
+    "moreQuestions": "Autres questions",
+    "actions": {
+      "setFacet": "Voir sous l’angle {target}",
+      "openProject": "Ouvrir {target}",
+      "toggleXray": "Activer la radiographie",
+      "offerCV": "Télécharger le CV",
+      "openQuickRead": "Lecture rapide",
+      "contact": "Me contacter"
+    }
   }
 }

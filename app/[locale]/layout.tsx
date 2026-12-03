@@ -3,6 +3,7 @@ import { notFound } from 'next/navigation';
 import { hasLocale } from 'next-intl';
 import { getTranslations, setRequestLocale } from 'next-intl/server';
 import type { ReactNode } from 'react';
+import { Assistant } from '@/components/assistant/Assistant';
 import { Footer } from '@/components/layout/Footer';
 import { Header } from '@/components/layout/Header';
 import { XrayController } from '@/components/xray/XrayController';
@@ -62,6 +63,7 @@ export default async function LocaleLayout({ children, params }: { children: Rea
         </main>
         <Footer locale={locale} />
         <XrayController />
+        <Assistant locale={locale} />
       </body>
     </html>
   );
