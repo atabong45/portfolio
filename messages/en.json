@@ -1,0 +1,96 @@
+{
+  "meta": {
+    "siteName": "Stéphane Atabong",
+    "homeTitle": "Stéphane Atabong · Design engineer, software architecture and AI",
+    "homeDescription": "I design intelligent systems, from idea to production. Software architecture, AI (LLM agents, anomaly detection, explainability), back-end, front-end, DevOps.",
+    "facetTitle": "{facet} · Stéphane Atabong",
+    "projectsTitle": "Projects · Stéphane Atabong",
+    "quickReadTitle": "Quick read · Stéphane Atabong",
+    "legalTitle": "Legal notice · Stéphane Atabong",
+    "notFoundTitle": "Page not found"
+  },
+  "nav": {
+    "skip": "Skip to content",
+    "main": "Main navigation",
+    "home": "Home",
+    "viewAs": "View as…",
+    "projects": "Projects",
+    "path": "Background",
+    "contact": "Contact",
+    "quickRead": "Quick read",
+    "switchLocale": "Français",
+    "switchLocaleLabel": "Lire en français",
+    "menu": "Menu"
+  },
+  "experience": {
+    "selector": "View through the lens of",
+    "selectorHint": "Keys 1 to 6, 0 for white light",
+    "projectsCta": "See the projects",
+    "cvCta": "Download the résumé",
+    "contactCta": "Get in touch",
+    "proofs": "Evidence",
+    "spectrumTitle": "The spectrum",
+    "spectrumIntro": "Six angles, four levels of commitment. No percentages: evidence.",
+    "levels": { "coeur": "Core", "signature": "Signature", "levier": "Lever", "reflexe": "Reflex" },
+    "tools": "Tools in use",
+    "projectsTitle": "Projects",
+    "projectsIntro": "Ordered by the chosen angle.",
+    "projectsAll": "All projects",
+    "readingAs": "Seen through {facet}",
+    "status": {
+      "production": "In production",
+      "recherche": "Research",
+      "academique": "Academic",
+      "personnel": "Personal",
+      "termine": "Finished, not deployed"
+    },
+    "code": "Code",
+    "demo": "Website",
+    "pathTitle": "Background",
+    "experience": "Experience",
+    "education": "Education",
+    "certifications": "Certifications",
+    "verify": "Verify",
+    "publications": "Publications",
+    "contactTitle": "Contact",
+    "contactIntro": "A project, a position, a technical question: write to me.",
+    "email": "Email",
+    "whatsapp": "WhatsApp",
+    "copy": "Copy address",
+    "copied": "Address copied",
+    "downgraded": "Lighter experience to keep things smooth."
+  },
+  "footer": {
+    "project": "Project",
+    "projectValue": "portfolio",
+    "scale": "Scale",
+    "revision": "Revision",
+    "drawnBy": "Drawn by",
+    "source": "Source code",
+    "legal": "Legal notice",
+    "tier": "Experience",
+    "tiers": { "c": "Full", "l": "Light", "t": "Text" },
+    "auto": "auto"
+  },
+  "projects": {
+    "title": "Projects",
+    "intro": "Each project is weighted by its relevance to each of the six facets."
+  },
+  "quickRead": {
+    "title": "Quick read",
+    "intro": "The essentials on one page, no effects. Printable.",
+    "summary": "Summary",
+    "proofs": "In numbers",
+    "projects": "Projects",
+    "print": "Print",
+    "back": "Full version"
+  },
+  "legal": {
+    "title": "Legal notice and privacy"
+  },
+  "notFound": {
+    "title": "This page does not exist.",
+    "body": "The link may be outdated. Go back home or use the quick read.",
+    "home": "Home"
+  }
+}
