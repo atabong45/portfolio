@@ -45,26 +45,53 @@ export const whiteLightSchema = z.object({
 export const layerSchema = z.object({
   id: z.enum(['interface', 'api', 'domaine', 'donnees', 'ia', 'infra', 'securite']),
   title: localized,
-  components: z.array(z.object({ name: text, note: localized.optional() })).min(1),
+  /** Un nom de technologie reste une chaîne ; un nom qui contient des mots (« Noyau à plugins ») est localisé. */
+  components: z.array(z.object({ name: z.union([text, localized]), note: localized.optional() })).min(1),
+});
+
+/** Décision d'architecture, format ADR court : le choix et ses raisons. */
+export const decisionSchema = z.object({ title: localized, choice: localized, why: localized });
+
+/** Sections rédigées d'une fiche projet. Résultats et limites sont exigés pour les projets phares et solides (contrôle plus bas). */
+export const bodySchema = z.object({
+  problem: localized,
+  work: localized,
+  results: localized.optional(),
+  limits: localized.optional(),
 });
 
 export const projectSchema = z.object({
   slug: z.string().regex(/^[a-z0-9-]+$/),
   title: localized,
   oneLiner: localized,
-  status: z.enum(['production', 'recherche', 'academique', 'personnel', 'termine']),
-  period: text,
+  status: z.enum(['production', 'recherche', 'academique', 'personnel', 'termine', 'stage']),
+  /** Absente quand la date n’est pas établie : on n’invente jamais une période. */
+  period: text.optional(),
   role: localized,
   tier: z.enum(['phare', 'solide', 'archive']),
   weights: z.record(facetId, weight).refine((w) => FACET_IDS.every((f) => f in w), 'Une pondération par facette'),
   readings: z.partialRecord(facetId, localized),
   keyFigures: z.array(figureSchema).max(4),
   layers: z.array(layerSchema),
+  decisions: z.array(decisionSchema).default([]),
+  body: bodySchema,
   stack: z.array(text).min(1),
   links: z.object({ code: z.array(url).optional(), demo: url.optional() }),
   media: z.array(z.object({ src: url, alt: localized, credit: text })).default([]),
   team: localized.optional(),
 });
+
+export const methodSchema = z
+  .array(
+    z.object({
+      id: z.enum(['comprendre', 'modeliser', 'decider', 'construire', 'prouver', 'exploiter']),
+      title: localized,
+      text: localized,
+      /** La preuve : un projet précis où l'étape a été pratiquée. */
+      proof: z.object({ project: z.string().regex(/^[a-z0-9-]+$/), text: localized }),
+    }),
+  )
+  .length(6);
 
 export const profileSchema = z.object({
   name: text,
@@ -101,4 +128,6 @@ export type Facet = z.infer<typeof facetSchema>;
 export type WhiteLight = z.infer<typeof whiteLightSchema>;
 export type Project = z.infer<typeof projectSchema>;
 export type Profile = z.infer<typeof profileSchema>;
+export type Method = z.infer<typeof methodSchema>;
+export type Decision = z.infer<typeof decisionSchema>;
 export type Timeline = z.infer<typeof timelineSchema>;

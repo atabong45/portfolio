@@ -24,8 +24,8 @@ export const timeline: Timeline = {
           en: 'MAKORA: explainable anomaly-detection platform covering 4 insurance workflows (FastAPI, Next.js).',
         },
         {
-          fr: 'Jeu de données de 140 225 lignes × 124 colonnes aligné sur HL7 FHIR et le code CIMA ; plus de 500 tests.',
-          en: 'Dataset of 140,225 rows × 124 columns aligned with HL7 FHIR and the CIMA code; 500+ tests.',
+          fr: 'Jeu de données de 140 225 lignes × 124 colonnes aligné sur HL7 FHIR et le code CIMA ; plus de 900 tests.',
+          en: 'Dataset of 140,225 rows × 124 columns aligned with HL7 FHIR and the CIMA code; 900+ tests.',
         },
       ],
     },

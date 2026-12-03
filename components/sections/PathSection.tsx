@@ -7,7 +7,7 @@ export async function PathSection({ locale }: { locale: Locale }) {
   return (
     <section id="parcours" className="section shell" aria-labelledby="parcours-title">
       <header className="section-head">
-        <p className="mono coord">A · 03</p>
+        <p className="mono coord">A · 04</p>
         <h2 id="parcours-title" className="section-title display">
           {t('pathTitle')}
         </h2>

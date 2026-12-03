@@ -38,3 +38,9 @@ Complète (WebGL), légère (SVG) ou texte : choisis automatiquement avant le pr
 
 ## Déploiement
 Vercel, une branche par passe avec aperçu automatique, fusion dans `main` après relecture. L'assistant (passe 4) demandera `GEMINI_API_KEY` et `GEMINI_MODEL` dans les variables d'environnement Vercel.
+
+## Qualité (passe 3)
+
+- `npm run lighthouse` : budgets Lighthouse mobile simulés, bloquants en CI (performance ≥ 85, accessibilité, bonnes pratiques et SEO à 100, LCP ≤ 2,5 s, TBT ≤ 450 ms, CLS ≤ 0,05). Lancer d'abord `npm run build && npm start`.
+- `npm run check:links` : vérifie les liens externes du contenu (CI hebdomadaire, `links.yml`).
+- `npm run check:content` : schémas, mentions interdites, couverture par facette, textes FR/EN.

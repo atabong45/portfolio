@@ -18,8 +18,8 @@ export const profile: Profile = {
   },
   location: { fr: 'Douala, Cameroun', en: 'Douala, Cameroon' },
   availability: {
-    fr: 'Disponible immédiatement, sur site ou à distance.',
-    en: 'Available now, on-site or remote.',
+    fr: 'Ouvert aux opportunités, sur site ou à distance.',
+    en: 'Open to opportunities, on-site or remote.',
   },
   languages: [
     { fr: 'Français : courant', en: 'French: fluent' },

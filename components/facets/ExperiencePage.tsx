@@ -1,22 +1,37 @@
 import { getTranslations } from 'next-intl/server';
 import { ContactSection } from '@/components/sections/ContactSection';
+import { MethodSection } from '@/components/sections/MethodSection';
 import { PathSection } from '@/components/sections/PathSection';
+import { JsonLd } from '@/components/ui/JsonLd';
 import type { FacetId, Locale } from '@/content/schema';
-import { cvPath, projectPath, routePath } from '@/lib/paths';
-import { facetViews, profile, projectViews, whiteLightView } from '@/lib/view';
-import { Experience } from './Experience';
+import { cvPath, routePath } from '@/lib/paths';
+import { personJsonLd } from '@/lib/seo';
+import { facetViews, profile, whiteLightView } from '@/lib/view';
+import { Experience, type HeroFacet } from './Experience';
+import { ProjectsSection, projectOrders } from './ProjectsSection';
+import { SpectrumSection } from './SpectrumSection';
 
-/** Construit côté serveur les vues localisées passées au composant client (aucun schéma Zod dans le navigateur). */
+/**
+ * Accueil et vues par facette. L'en-tête (sélecteur, prisme, preuves) est le seul îlot client ; le spectre, les projets,
+ * la méthode, le parcours et le contact sont rendus côté serveur et ne sont pas réhydratés (conception 6.3, ADR-009).
+ */
 export async function ExperiencePage({ locale, facet }: { locale: Locale; facet: FacetId | null }) {
   const t = await getTranslations({ locale, namespace: 'experience' });
   const tm = await getTranslations({ locale, namespace: 'meta' });
+  const to = await getTranslations({ locale, namespace: 'opening' });
   const facets = facetViews(locale);
   const white = whiteLightView(locale);
-
-  const to = await getTranslations({ locale, namespace: 'opening' });
-  const projects = projectViews(locale);
   const notes = profile.notes.map((n) => ({ label: t(`notes.${n.key}`), value: n.value[locale] }));
-  const projectPaths = Object.fromEntries(projects.map((p) => [p.slug, projectPath(locale, p.slug)]));
+
+  const hero: HeroFacet[] = facets.map((f) => ({
+    id: f.id,
+    path: f.path,
+    face: f.face,
+    spectrum: f.spectrum,
+    label: f.label,
+    subtitle: f.subtitle,
+    proofs: f.proofs,
+  }));
 
   const titles = Object.fromEntries([
     ['white', tm('homeTitle')],
@@ -25,21 +40,15 @@ export async function ExperiencePage({ locale, facet }: { locale: Locale; facet:
 
   return (
     <>
+      <JsonLd data={personJsonLd(locale)} />
       <Experience
         initialFacet={facet}
-        facets={facets}
+        facets={hero}
         white={white}
-        projects={projects}
         notes={notes}
-        projectPaths={projectPaths}
+        orders={projectOrders(locale)}
         identity={{ name: profile.name, title: profile.title[locale], hook: profile.hook[locale] }}
-        links={{
-          projects: '#projets',
-          allProjects: routePath(locale, '/projets'),
-          cv: cvPath(locale),
-          contact: '#contact',
-          quickRead: routePath(locale, '/lecture'),
-        }}
+        links={{ projects: '#projets', cv: cvPath(locale), contact: '#contact', quickRead: routePath(locale, '/lecture') }}
         titles={titles}
         labels={{
           selector: t('selector'),
@@ -48,29 +57,15 @@ export async function ExperiencePage({ locale, facet }: { locale: Locale; facet:
           cvCta: t('cvCta'),
           contactCta: t('contactCta'),
           proofs: t('proofs'),
-          spectrumTitle: t('spectrumTitle'),
-          spectrumIntro: t('spectrumIntro'),
-          levels: { coeur: t('levels.coeur'), signature: t('levels.signature'), levier: t('levels.levier'), reflexe: t('levels.reflexe') },
-          tools: t('tools'),
-          projectsTitle: t('projectsTitle'),
-          projectsIntro: t('projectsIntro'),
-          projectsAll: t('projectsAll'),
-          readingAs: t.raw('readingAs') as string,
-          status: {
-            production: t('status.production'),
-            recherche: t('status.recherche'),
-            academique: t('status.academique'),
-            personnel: t('status.personnel'),
-            termine: t('status.termine'),
-          },
-          code: t('code'),
-          demo: t('demo'),
-          open: t('open'),
           skip: to('skip'),
           openingLabel: to.raw('label') as string,
           stageCaption: locale === 'fr' ? 'Fig. 1 — prisme, 6 faces' : 'Fig. 1 — prism, 6 faces',
         }}
-      />
+      >
+        <SpectrumSection locale={locale} />
+        <ProjectsSection locale={locale} facet={facet} />
+      </Experience>
+      <MethodSection locale={locale} />
       <PathSection locale={locale} />
       <ContactSection locale={locale} />
     </>

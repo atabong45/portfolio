@@ -1,8 +1,10 @@
 import 'server-only';
-import { facets, profile, projects, whiteLight } from '@/content';
+import { facets, method, profile, projects, whiteLight } from '@/content';
 import type { FacetId, Locale } from '@/content/schema';
 import { layoutPlan, type Plan } from './blueprint';
 import { facetPath } from './paths';
+
+export type ProjectStatus = 'production' | 'recherche' | 'academique' | 'personnel' | 'termine' | 'stage';
 
 export type FigureView = { value: string; label: string };
 
@@ -26,8 +28,8 @@ export type ProjectView = {
   slug: string;
   title: string;
   oneLiner: string;
-  status: 'production' | 'recherche' | 'academique' | 'personnel' | 'termine';
-  period: string;
+  status: ProjectStatus;
+  period?: string;
   role: string;
   tier: 'phare' | 'solide' | 'archive';
   weights: Record<FacetId, number>;
@@ -85,7 +87,7 @@ export function projectViews(locale: Locale): ProjectView[] {
     const layers: LayerView[] = p.layers.map((l) => ({
       id: l.id,
       title: l.title[locale],
-      components: l.components.map((c) => ({ name: c.name, note: c.note?.[locale] })),
+      components: l.components.map((c) => ({ name: typeof c.name === 'string' ? c.name : c.name[locale], note: c.note?.[locale] })),
     }));
     return {
       slug: p.slug,
@@ -113,3 +115,35 @@ export function facetLabel(locale: Locale, id: FacetId): string {
 }
 
 export { profile };
+
+export type DecisionView = { title: string; choice: string; why: string };
+export type ProjectDetail = {
+  problem: string;
+  work: string;
+  results?: string;
+  limits?: string;
+  decisions: DecisionView[];
+};
+
+/** Sections rédigées d'une fiche : gardées hors de ProjectView pour ne pas alourdir les données de l'accueil. */
+export function projectDetail(locale: Locale, slug: string): ProjectDetail | undefined {
+  const p = projects.find((x) => x.slug === slug);
+  if (!p) return undefined;
+  return {
+    problem: p.body.problem[locale],
+    work: p.body.work[locale],
+    results: p.body.results?.[locale],
+    limits: p.body.limits?.[locale],
+    decisions: p.decisions.map((d) => ({ title: d.title[locale], choice: d.choice[locale], why: d.why[locale] })),
+  };
+}
+
+export type MethodStepView = { id: string; title: string; text: string; project: { slug: string; title: string }; proof: string };
+
+export function methodViews(locale: Locale): MethodStepView[] {
+  return method.map((m) => {
+    const p = projects.find((x) => x.slug === m.proof.project);
+    if (!p) throw new Error(`Méthode : projet inconnu « ${m.proof.project} »`);
+    return { id: m.id, title: m.title[locale], text: m.text[locale], project: { slug: p.slug, title: p.title[locale] }, proof: m.proof.text[locale] };
+  });
+}
