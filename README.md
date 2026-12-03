@@ -44,3 +44,12 @@ Vercel, une branche par passe avec aperçu automatique, fusion dans `main` aprè
 - `npm run lighthouse` : budgets Lighthouse mobile simulés (accessibilité, bonnes pratiques et SEO bloquants en CI ; temps en avertissement car les runners sont trop variables) (performance ≥ 85, accessibilité, bonnes pratiques et SEO à 100, LCP ≤ 2,5 s, TBT ≤ 450 ms, CLS ≤ 0,05). Lancer d'abord `npm run build && npm start`.
 - `npm run check:links` : vérifie les liens externes du contenu (CI hebdomadaire, `links.yml`).
 - `npm run check:content` : schémas, mentions interdites, couverture par facette, textes FR/EN.
+
+## Assistant (passe 4)
+
+Assistant de questions-réponses sans RAG : `lib/assistant/` (serveur), `components/assistant/` (interface), `content/assistant.ts` (questions préécrites). Voir `docs/adr-010-assistant.md`.
+
+- Variables d'environnement (voir `.env.example`) : `GEMINI_API_KEY` et `GEMINI_MODEL` (à définir sur Vercel, jamais de préfixe `NEXT_PUBLIC_`). Sans elles, l'assistant répond par un repli et le site fonctionne normalement.
+- `ASSISTANT_FORCE_MODE=live|preset` force le mode en développement (ignoré en production).
+- `npm run check:secrets` : aucune clé ni appel au modèle dans le code public (après `npm run build`).
+- `npm run eval:assistant` : 20 questions sur le vrai modèle (nécessite la clé ; jamais en CI).

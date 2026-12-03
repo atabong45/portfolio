@@ -146,5 +146,31 @@
     "title": "How I design",
     "intro": "Six steps, each backed by a project.",
     "proof": "Proof"
+  },
+  "assistant": {
+    "launch": "Open the portfolio assistant",
+    "tip": "A question?",
+    "title": "Portfolio assistant",
+    "close": "Close the assistant",
+    "intro": "Ask about Stéphane, his projects or this site, or pick a question below.",
+    "suggested": "Suggested questions",
+    "placeholder": "Your question…",
+    "send": "Send",
+    "counter": "{n} / {max}",
+    "thinking": "The assistant is writing…",
+    "presetOnly": "For another question, write to Stéphane:",
+    "you": "You",
+    "assistant": "Assistant",
+    "unknown": "That information is not on the site.",
+    "wait": "One moment before the next message.",
+    "moreQuestions": "More questions",
+    "actions": {
+      "setFacet": "View as {target}",
+      "openProject": "Open {target}",
+      "toggleXray": "Turn on X-ray",
+      "offerCV": "Download the résumé",
+      "openQuickRead": "Quick read",
+      "contact": "Contact me"
+    }
   }
 }

@@ -18,9 +18,12 @@
     "size": "node scripts/js-budget.mjs",
     "lighthouse": "node scripts/lighthouse.mjs",
     "check:links": "node scripts/check-links.mjs",
-    "ci": "npm run lint && npm run typecheck && npm test && npm run build && npm run size"
+    "ci": "npm run lint && npm run typecheck && npm test && npm run build && npm run size",
+    "check:secrets": "node scripts/check-bundle-secrets.mjs",
+    "eval:assistant": "vitest run --config vitest.eval.config.ts"
   },
   "dependencies": {
+    "@google/genai": "^3.7.0",
     "@react-three/fiber": "^9.8.2",
     "gsap": "^3.15.1",
     "next": "^16.5.0",
