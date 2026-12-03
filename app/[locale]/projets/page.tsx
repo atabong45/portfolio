@@ -1,0 +1,75 @@
+import type { Metadata } from 'next';
+import { getTranslations, setRequestLocale } from 'next-intl/server';
+import type { Locale } from '@/content/schema';
+import { orderProjects, tintVar } from '@/lib/facet';
+import { routePath } from '@/lib/paths';
+import { facetViews, projectViews } from '@/lib/view';
+
+export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }): Promise<Metadata> {
+  const { locale } = (await params) as { locale: Locale };
+  const t = await getTranslations({ locale, namespace: 'meta' });
+  return {
+    title: t('projectsTitle'),
+    alternates: { canonical: routePath(locale, '/projets'), languages: { fr: routePath('fr', '/projets'), en: routePath('en', '/projets') } },
+  };
+}
+
+/** Index des projets. Version de fondation : les fiches détaillées et la vue éclatée arrivent aux passes 2 et 3. */
+export default async function ProjectsPage({ params }: { params: Promise<{ locale: string }> }) {
+  const { locale } = (await params) as { locale: Locale };
+  setRequestLocale(locale);
+  const t = await getTranslations({ locale, namespace: 'projects' });
+  const te = await getTranslations({ locale, namespace: 'experience' });
+  const facets = facetViews(locale);
+  const projects = orderProjects(projectViews(locale), null);
+
+  return (
+    <div className="page shell">
+      <header className="section-head">
+        <p className="mono coord">B · 01</p>
+        <h1 className="section-title display">{t('title')}</h1>
+        <p className="dim">{t('intro')}</p>
+      </header>
+      <ul className="project-grid">
+        {projects.map((p) => (
+          <li key={p.slug} className="card corners" id={p.slug}>
+            <div className="card-top mono">
+              <span>
+                {te(`status.${p.status}`)} · {p.period}
+              </span>
+            </div>
+            <h2 className="card-title">{p.title}</h2>
+            <p className="card-one">{p.oneLiner}</p>
+            <p className="dim" style={{ fontSize: '0.9375rem' }}>
+              {p.role}
+            </p>
+            <ul className="band-tools">
+              {facets
+                .filter((f) => p.weights[f.id] > 0)
+                .sort((a, b) => p.weights[b.id] - p.weights[a.id])
+                .map((f) => (
+                  <li key={f.id} className="tag" style={{ borderColor: tintVar(f.id), color: tintVar(f.id) }}>
+                    {f.label} {'●'.repeat(p.weights[f.id])}
+                  </li>
+                ))}
+            </ul>
+            <p className="mono faint">{p.stack.join(' · ')}</p>
+            {p.team && <p className="faint">{p.team}</p>}
+            <p className="card-links">
+              {p.links.code?.map((c) => (
+                <a key={c} className="link" href={c} rel="noopener">
+                  {c.replace('https://github.com/', '')} ↗
+                </a>
+              ))}
+              {p.links.demo && (
+                <a className="link" href={p.links.demo} rel="noopener">
+                  {te('demo')} ↗
+                </a>
+              )}
+            </p>
+          </li>
+        ))}
+      </ul>
+    </div>
+  );
+}

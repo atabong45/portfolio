@@ -1,0 +1,96 @@
+{
+  "meta": {
+    "siteName": "Stéphane Atabong",
+    "homeTitle": "Stéphane Atabong · Ingénieur de conception, architecture logicielle et IA",
+    "homeDescription": "Je conçois des systèmes intelligents, de l’idée à la production. Architecture logicielle, IA (agents LLM, détection d’anomalies, explicabilité), back-end, front-end, DevOps.",
+    "facetTitle": "{facet} · Stéphane Atabong",
+    "projectsTitle": "Projets · Stéphane Atabong",
+    "quickReadTitle": "Lecture rapide · Stéphane Atabong",
+    "legalTitle": "Mentions légales · Stéphane Atabong",
+    "notFoundTitle": "Page introuvable"
+  },
+  "nav": {
+    "skip": "Aller au contenu",
+    "main": "Navigation principale",
+    "home": "Accueil",
+    "viewAs": "Voir comme…",
+    "projects": "Projets",
+    "path": "Parcours",
+    "contact": "Contact",
+    "quickRead": "Lecture rapide",
+    "switchLocale": "English",
+    "switchLocaleLabel": "Read in English",
+    "menu": "Menu"
+  },
+  "experience": {
+    "selector": "Voir sous l’angle",
+    "selectorHint": "Touches 1 à 6, 0 pour la lumière blanche",
+    "projectsCta": "Voir les projets",
+    "cvCta": "Télécharger le CV",
+    "contactCta": "Me contacter",
+    "proofs": "Preuves",
+    "spectrumTitle": "Le spectre",
+    "spectrumIntro": "Six angles, quatre niveaux d’engagement. Pas de pourcentages : des preuves.",
+    "levels": { "coeur": "Cœur", "signature": "Signature", "levier": "Levier", "reflexe": "Réflexe" },
+    "tools": "Outils pratiqués",
+    "projectsTitle": "Projets",
+    "projectsIntro": "Ordonnés selon l’angle choisi.",
+    "projectsAll": "Tous les projets",
+    "readingAs": "Lu sous l’angle {facet}",
+    "status": {
+      "production": "En production",
+      "recherche": "Recherche",
+      "academique": "Académique",
+      "personnel": "Personnel",
+      "termine": "Terminé, non déployé"
+    },
+    "code": "Code",
+    "demo": "Site",
+    "pathTitle": "Parcours",
+    "experience": "Expérience",
+    "education": "Formation",
+    "certifications": "Certifications",
+    "verify": "Vérifier",
+    "publications": "Publications",
+    "contactTitle": "Contact",
+    "contactIntro": "Une mission, un poste, une question technique : écrivez-moi.",
+    "email": "E-mail",
+    "whatsapp": "WhatsApp",
+    "copy": "Copier l’adresse",
+    "copied": "Adresse copiée",
+    "downgraded": "Expérience allégée pour garder la fluidité."
+  },
+  "footer": {
+    "project": "Projet",
+    "projectValue": "portfolio",
+    "scale": "Échelle",
+    "revision": "Révision",
+    "drawnBy": "Dessiné par",
+    "source": "Code source",
+    "legal": "Mentions légales",
+    "tier": "Expérience",
+    "tiers": { "c": "Complète", "l": "Légère", "t": "Texte" },
+    "auto": "auto"
+  },
+  "projects": {
+    "title": "Projets",
+    "intro": "Chaque projet est noté selon sa pertinence pour chacune des six facettes."
+  },
+  "quickRead": {
+    "title": "Lecture rapide",
+    "intro": "L’essentiel en une page, sans effet. Imprimable.",
+    "summary": "Résumé",
+    "proofs": "En chiffres",
+    "projects": "Projets",
+    "print": "Imprimer",
+    "back": "Version complète"
+  },
+  "legal": {
+    "title": "Mentions légales et confidentialité"
+  },
+  "notFound": {
+    "title": "Cette page n’existe pas.",
+    "body": "Le lien est peut-être ancien. Revenez à l’accueil ou passez par la lecture rapide.",
+    "home": "Accueil"
+  }
+}
