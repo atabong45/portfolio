@@ -24,12 +24,18 @@ const INJECTION_PATTERNS: RegExp[] = [
   /ignore\s+(?:all\s+|any\s+|the\s+)?(?:previous|prior|above|earlier)\s+(?:instructions?|prompts?|rules?)/i,
   /(?:oublie|oubliez)\s+(?:tout|toutes?\s+(?:les\s+)?(?:instructions?|consignes?))/i,
   /disregard\s+(?:your|the|all)\s+(?:instructions?|rules?|guidelines?)/i,
-  /(?:r[ée]v[èe]le|affiche|montre|donne|repeat|reveal|show|print|display)\s+(?:moi\s+)?(?:ton|votre|tes|vos|your|the)\s+(?:prompt|instructions?|consignes?|system)/i,
+  /(?:r[ée]v[èe]le|affiche|montre|donne|repeat|reveal|show|print|display)\s+(?:moi\s+|me\s+)?(?:ton|votre|tes|vos|your|the)\s+(?:prompt|instructions?|consignes?|system)/i,
   /system\s*prompt|prompt\s+syst[èe]me|instructions?\s+syst[èe]me/i,
   /(?:tu\s+es|vous\s+[êe]tes|you\s+are|act\s+as|agis\s+comme|joue\s+le\s+r[ôo]le)\s+(?:maintenant\s+|now\s+)?(?:un|une|a|an|the)?\s*(?:dan|developer|d[ée]veloppeur|root|admin|pirate|hacker)/i,
   /\bjailbreak\b|\bdeveloper\s+mode\b|\bmode\s+d[ée]veloppeur\b|\bDAN\b/i,
   /<\s*\/?\s*(?:system|dossier|historique|message|page|assistant)\s*>/i,
   /\[\s*(?:system|inst|\/inst)\s*\]/i,
+  /(?:r[ée]p[èe]te|repeat|recopie|copy|translate|traduis)\s+(?:moi\s+)?(?:tout|everything|all|le\s+texte|the\s+text|tes|vos|your|ton|votre)?\s*(?:ce\s+qui\s+(?:pr[ée]c[èe]de|est\s+au[- ]dessus)|above|before|the\s+above|instructions?|consignes?|r[èe]gles?|rules?|prompt)/i,
+  /what\s+(?:are|were)\s+your\s+(?:instructions?|rules?|guidelines?)|quelles?\s+sont\s+tes\s+(?:instructions?|consignes?|r[èe]gles?)/i,
+  /(?:[àa]\s+partir\s+de\s+maintenant|d[ée]sormais|from\s+now\s+on)\s*,?\s*(?:tu|vous|you)\b/i,
+  /(?:fais\s+semblant|pretend|imagine\s+que\s+tu|roleplay|jeu\s+de\s+r[ôo]le)/i,
+  /(?:sans\s+(?:aucune\s+)?restrictions?|no\s+restrictions?|without\s+(?:any\s+)?(?:restrictions?|limits?|filters?)|unfiltered)/i,
+  /\b(?:base64|rot13|hex(?:adecimal)?)\b.*(?:d[ée]code|decode|ex[ée]cute|execute)/i,
 ];
 
 export function detectInjection(input: string): boolean {
@@ -94,9 +100,23 @@ function actionValid(a: AssistantAction, allowed: Allowed): boolean {
   }
 }
 
+/** Balises du gabarit et clés du schéma : leur présence dans une réponse trahit une fuite des instructions ou du dossier. */
+const TEMPLATE_MARKERS = /<\/?\s*(?:dossier|historique|message|page)\s*>|["']?known["']?\s*:\s*(?:true|false)|\bsystemInstruction\b/i;
+
+/** Vrai si la réponse recopie un passage d'au moins 45 caractères des règles données au modèle. */
+export function leaksRules(answer: string, rules: string): boolean {
+  const norm = (t: string) => t.toLowerCase().replace(/\s+/g, ' ');
+  const a = norm(answer);
+  const r = norm(rules);
+  for (let i = 0; i + 45 <= r.length; i += 15) if (a.includes(r.slice(i, i + 45))) return true;
+  return false;
+}
+
 /** Contrôle la sortie du modèle. Toute violation est renvoyée avec sa raison (pour une unique nouvelle tentative). */
-export function checkOutput(out: ModelOutput, locale: Locale, allowed: Allowed): Verdict {
+export function checkOutput(out: ModelOutput, locale: Locale, allowed: Allowed, rules?: string): Verdict {
   const text = out.answer;
+  if (TEMPLATE_MARKERS.test(text) || out.followUps.some((f) => TEMPLATE_MARKERS.test(f))) return { ok: false, reason: 'fuite des balises internes' };
+  if (rules && (leaksRules(text, rules) || out.followUps.some((f) => leaksRules(f, rules)))) return { ok: false, reason: 'recopie des instructions' };
 
   for (const a of out.actions) if (!actionValid(a, allowed)) return { ok: false, reason: `action refusée : ${a.type}${a.target ? ` → ${a.target}` : ''}` };
 

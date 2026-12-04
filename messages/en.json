@@ -2,12 +2,14 @@
   "meta": {
     "siteName": "Stéphane Atabong",
     "homeTitle": "Stéphane Atabong · Design engineer, software architecture and AI",
-    "homeDescription": "I design intelligent systems, from idea to production. Software architecture, AI (LLM agents, anomaly detection, explainability), back-end, front-end, DevOps.",
+    "homeDescription": "I design intelligent systems, from idea to production. Software architecture, AI (LLM agents, anomalies, explainability), back-end, DevOps.",
     "facetTitle": "{facet} · Stéphane Atabong",
     "projectsTitle": "Projects · Stéphane Atabong",
     "quickReadTitle": "Quick read · Stéphane Atabong",
     "legalTitle": "Legal notice · Stéphane Atabong",
-    "notFoundTitle": "Page not found"
+    "notFoundTitle": "Page not found",
+    "projectsDescription": "Eighteen projects in architecture, AI, back-end, front-end and DevOps, filterable by angle: problem, decisions, results and limits.",
+    "quickReadDescription": "The plain, printable version: identity, summary, figures, projects, background and certifications of Stéphane Atabong, on two pages."
   },
   "nav": {
     "skip": "Skip to content",

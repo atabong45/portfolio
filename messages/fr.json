@@ -1,13 +1,15 @@
 {
   "meta": {
     "siteName": "Stéphane Atabong",
-    "homeTitle": "Stéphane Atabong · Ingénieur de conception, architecture logicielle et IA",
-    "homeDescription": "Je conçois des systèmes intelligents, de l’idée à la production. Architecture logicielle, IA (agents LLM, détection d’anomalies, explicabilité), back-end, front-end, DevOps.",
+    "homeTitle": "Stéphane Atabong · Ingénieur de conception, architecture et IA",
+    "homeDescription": "Je conçois des systèmes intelligents, de l’idée à la production. Architecture logicielle, IA (agents LLM, anomalies, explicabilité), back-end, DevOps.",
     "facetTitle": "{facet} · Stéphane Atabong",
     "projectsTitle": "Projets · Stéphane Atabong",
     "quickReadTitle": "Lecture rapide · Stéphane Atabong",
     "legalTitle": "Mentions légales · Stéphane Atabong",
-    "notFoundTitle": "Page introuvable"
+    "notFoundTitle": "Page introuvable",
+    "projectsDescription": "Dix-huit projets d’architecture, d’IA, de back-end, de front-end et de DevOps, filtrables par angle : problème, décisions, résultats et limites.",
+    "quickReadDescription": "La version sobre et imprimable : identité, résumé, preuves chiffrées, projets, parcours et certifications de Stéphane Atabong, sur deux pages."
   },
   "nav": {
     "skip": "Aller au contenu",

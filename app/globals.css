@@ -901,7 +901,7 @@ html.xray-on .xray-plan { will-change: mask-image, -webkit-mask-image; contain: 
 .assistant-action:hover, .assistant-chip:hover:not(:disabled) { background: var(--color-ink-2); border-color: var(--color-paper); }
 .assistant-chip:disabled { opacity: 0.5; }
 .assistant-typing { margin: 0; font-size: 0.75rem; color: var(--color-paper-faint); }
-.assistant-foot { border-top: 1px solid var(--color-line); padding: 10px 14px 14px; display: flex; flex-direction: column; gap: 10px; max-height: 46%; overflow-y: auto; }
+.assistant-foot { border-top: 1px solid var(--color-line); padding: 10px 14px 14px; display: flex; flex-direction: column; gap: 10px; max-height: 40%; overflow-y: auto; }
 .assistant-suggest p { margin: 0; font-size: 0.6875rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--color-paper-faint); }
 .assistant-form { display: grid; grid-template-columns: 1fr auto; gap: 6px; }
 .assistant-form input {
@@ -925,4 +925,6 @@ html.xray-on .xray-plan { will-change: mask-image, -webkit-mask-image; contain: 
   .assistant-panel { width: 100%; max-height: none; height: 100svh; border: 0; box-shadow: none; }
   .assistant-foot { max-height: 55%; }
 }
-@media print { .assistant { display: none !important; } }
+/* Le lanceur flottant ne doit jamais masquer les liens du pied de page. */
+.site-footer { padding-bottom: 72px; }
+@media print { .assistant { display: none !important; } .site-footer { padding-bottom: 0; } }

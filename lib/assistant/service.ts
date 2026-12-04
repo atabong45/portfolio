@@ -87,7 +87,7 @@ export async function handleAssistant(input: { body: unknown; headers: Headers }
       retried = true;
       continue;
     }
-    const verdict = checkOutput(out.data, req.locale, deps.allowed);
+    const verdict = checkOutput(out.data, req.locale, deps.allowed, system.slice(0, system.lastIndexOf('\n\n<dossier>')));
     if (verdict.ok) {
       const v = verdict.value;
       return done(200, { kind: 'live', text: v.answer, known: v.known, actions: v.actions, followUps: v.followUps }, { status: 'live' });

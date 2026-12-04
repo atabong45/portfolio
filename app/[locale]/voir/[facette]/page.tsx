@@ -1,4 +1,5 @@
 import type { Metadata } from 'next';
+import { fitDescription } from '@/lib/seo';
 import { notFound } from 'next/navigation';
 import { getTranslations, setRequestLocale } from 'next-intl/server';
 import { ExperiencePage } from '@/components/facets/ExperiencePage';
@@ -23,7 +24,7 @@ export async function generateMetadata({ params }: Params): Promise<Metadata> {
   const view = facetViews(l).find((f) => f.id === id)!;
   return {
     title: t('facetTitle', { facet: facetLabel(l, id) }),
-    description: `${view.subtitle} ${view.principle}`,
+    description: fitDescription([view.subtitle, view.principle]),
     alternates: {
       canonical: facetPath(l, id),
       languages: { fr: facetPath('fr', id), en: facetPath('en', id) },
