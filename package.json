@@ -45,7 +45,7 @@
     "@types/react-dom": "^19.3.0",
     "@types/three": "^0.187.0",
     "chrome-launcher": "^1.2.3",
-    "eslint": "^9.39.5",
+    "eslint": "^10.16.0",
     "eslint-config-next": "^16.5.0",
     "lighthouse": "^13.7.0",
     "sharp": "^0.35.6",
