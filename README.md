@@ -1,55 +1,51 @@
-# Portfolio · Stéphane Atabong
+# Portfolio de Stéphane Atabong
 
-Ingénieur de conception · architecture logicielle et IA. « Je conçois des systèmes intelligents, de l'idée à la production. »
+Une descente en 3D dans un monde de glace, pilotée au défilement : chaque projet est un artefact gelé dans un couloir de cristaux, la méthode de travail est un anneau de six cristaux qui s’allument, et un assistant IA répond aux questions des visiteurs à partir du contenu du site.
 
-Le site est un **prisme** : six facettes (IA, architecture, back-end, front-end, DevOps, sécurité), une URL par angle, un prisme de verre en WebGL qui tourne vers la facette choisie. Conception complète : `claude/01-conception.md` dans le projet claude.ai « PORTFOLIO ».
+## Stack
 
-## Pile
-Next.js 16 (rendu statique, App Router) · TypeScript strict · React Three Fiber + shaders GLSL · GSAP (Flip, SplitText) · Tailwind CSS 4 · next-intl (FR par défaut, EN sous `/en`) · Zod · Vitest · Playwright + axe.
+- **Vite + React 19**, React Three Fiber, drei, postprocessing (scène 3D)
+- **GSAP ScrollTrigger + Lenis** (caméra synchronisée au défilement)
+- **TypeScript + Zod** : contenu typé et validé à chaque build (`src/content`)
+- **Assistant Gemini** en fonctions Edge Vercel (`api/`), clé uniquement côté serveur
+- **Vercel** pour l’hébergement, GitHub Actions pour la CI
 
-## Démarrer
-```bash
-npm ci
-npm run dev        # http://localhost:3000
-npm run ci         # lint, types, tests unitaires, build, budgets JS
-npm run test:e2e   # après un build ; PW_CHROME_PATH=/usr/bin/google-chrome pour utiliser un Chrome système
+## Structure
+
+```
+src/content/        profil, parcours, projets, facettes, méthode, questions suggérées (source unique)
+src/rime/           l’application : scène 3D (scene/), sections et panneaux (ui/), route de caméra (store.js)
+src/lib/assistant/  garde-fous, prompt, dossier, limite de débit, appel Gemini
+src/games/          la salle d’arcade
+api/                POST /api/assistant et GET /api/assistant-mode (Edge)
+scripts/            vérification du contenu
 ```
 
-## Organisation
-- `content/` : contenu typé et validé au build (profil, facettes, projets, parcours). Une seule source pour toutes les pages.
-- `lib/` : chemins localisés, ordre des projets par facette, niveaux d'expérience, chargement différé de GSAP.
-- `components/prism/` : prisme WebGL (`PrismScene`), prisme SVG léger (`PrismSvg`), choix du rendu (`PrismStage`).
-- `components/facets/Experience.tsx` : accueil orienté par une facette.
-- `shaders/` : verre du prisme et faisceaux.
-- `components/xray/`, `lib/blueprint.ts`, `lib/xray-ring.ts` : radiographie et plans générés.
-- `components/exploded/`, `components/opening/`, `lib/isolation.ts` : vue éclatée et ouverture.
-- `docs/` : décisions d'architecture (ADR).
+Pour mettre à jour le profil, il suffit de modifier `src/content` : les sections, la scène et l’assistant suivent.
 
-## Niveaux d'expérience
-Complète (WebGL), légère (SVG) ou texte : choisis automatiquement avant le premier affichage, modifiables dans le pied de page. Voir `docs/adr-001-niveaux-experience.md`.
+## Développement
 
-## Radiographie, vue éclatée, ouverture
-- **Radiographie** (bouton de l'en-tête ou touche R ; Alt + molette pour la taille) : une lentille révèle le plan technique sous la surface, généré à partir des couches de chaque projet. Voir `docs/adr-007-radiographie.md`.
-- **Vue éclatée** sur chaque fiche projet (`/projets/[slug]`) : les couches se séparent au défilement (CSS 3D + ScrollTrigger).
-- **Ouverture « anomalie isolée »** : un arbre d'isolation isole un point rouge qui devient le faisceau du prisme, une fois par session. Voir `docs/adr-008-ouverture.md`.
+```sh
+npm install
+npm run dev          # http://localhost:8080 (sans /api : l’assistant reste en questions suggérées)
+npm run build        # vérifie le contenu puis construit dans dist/
+npm run typecheck
+npm run lint
+```
 
-## Raccourcis
-`1`–`6` facettes · `0` lumière blanche · `R` radiographie · `Échap` l'éteindre · `L` lecture rapide.
+Pour tester l’assistant en local avec ses fonctions, utiliser `vercel dev` avec un fichier `.env.local` (voir `.env.example`).
+
+## Assistant IA
+
+Variables d’environnement à définir sur Vercel (Settings > Environment Variables) :
+
+| Variable | Rôle |
+| --- | --- |
+| `GEMINI_API_KEY` | Clé de l’API Gemini (Google AI Studio). Sans elle, seules les questions suggérées sont proposées. |
+| `GEMINI_MODEL` | Optionnel, `gemini-2.5-flash` par défaut. |
+
+Les visiteurs de l’UE, de l’EEE, de Suisse et du Royaume-Uni n’ont que les questions suggérées (réponses préécrites, aucun appel au modèle).
 
 ## Déploiement
-Vercel, une branche par passe avec aperçu automatique, fusion dans `main` après relecture. L'assistant (passe 4) demandera `GEMINI_API_KEY` et `GEMINI_MODEL` dans les variables d'environnement Vercel.
 
-## Qualité (passe 3)
-
-- `npm run lighthouse` : budgets Lighthouse mobile simulés (accessibilité, bonnes pratiques et SEO bloquants en CI ; temps en avertissement car les runners sont trop variables) (performance ≥ 85, accessibilité, bonnes pratiques et SEO à 100, LCP ≤ 2,5 s, TBT ≤ 450 ms, CLS ≤ 0,05). Lancer d'abord `npm run build && npm start`.
-- `npm run check:links` : vérifie les liens externes du contenu (CI hebdomadaire, `links.yml`).
-- `npm run check:content` : schémas, mentions interdites, couverture par facette, textes FR/EN.
-
-## Assistant (passe 4)
-
-Assistant de questions-réponses sans RAG : `lib/assistant/` (serveur), `components/assistant/` (interface), `content/assistant.ts` (questions préécrites). Voir `docs/adr-010-assistant.md`.
-
-- Variables d'environnement (voir `.env.example`) : `GEMINI_API_KEY` et `GEMINI_MODEL` (à définir sur Vercel, jamais de préfixe `NEXT_PUBLIC_`). Sans elles, l'assistant répond par un repli et le site fonctionne normalement.
-- `ASSISTANT_FORCE_MODE=live|preset` force le mode en développement (ignoré en production).
-- `npm run check:secrets` : aucune clé ni appel au modèle dans le code public (après `npm run build`).
-- `npm run eval:assistant` : 20 questions sur le vrai modèle (nécessite la clé ; jamais en CI).
+Le dépôt est relié à Vercel : chaque push sur `main` déploie la production.

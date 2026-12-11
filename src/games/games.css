@@ -1,0 +1,42 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* The arcade is themed with Rime's cold palette (HSL triplets for the shadcn tokens). */
+@layer base {
+  :root {
+    --background: 222 45% 6%;
+    --foreground: 210 100% 97%;
+    --card: 220 40% 9%;
+    --card-foreground: 210 100% 97%;
+    --popover: 220 40% 9%;
+    --popover-foreground: 210 100% 97%;
+    --primary: 199 100% 75%;
+    --primary-foreground: 222 45% 6%;
+    --secondary: 160 100% 74%;
+    --secondary-foreground: 222 45% 6%;
+    --muted: 220 30% 14%;
+    --muted-foreground: 215 20% 65%;
+    --accent: 220 30% 16%;
+    --accent-foreground: 210 100% 97%;
+    --destructive: 0 62% 45%;
+    --destructive-foreground: 0 0% 98%;
+    --border: 210 40% 25%;
+    --input: 210 40% 25%;
+    --ring: 199 100% 75%;
+    --radius: 0.75rem;
+  }
+  * { @apply border-border; }
+}
+
+/* The arcade modal: Rime's frosted glass, sized to the screen so it never scrolls. */
+.games-modal { box-shadow: 0 30px 80px rgba(0, 0, 0, .6), inset 0 1px 0 rgba(255, 255, 255, .08); font-family: "Martian Mono", ui-monospace, monospace; max-height: 96svh; }
+.games-modal h2 { font-family: "Unbounded", system-ui, sans-serif; }
+.games-modal [role="tablist"] { background: rgba(207, 233, 255, .06); border-radius: 99px; padding: 4px; height: auto; }
+.games-modal [role="tab"] { border-radius: 99px; font-size: 11px; letter-spacing: .1em; text-transform: uppercase; }
+.games-modal [role="tab"][data-state="active"] { background: #EEF6FF; color: #04060B; box-shadow: none; }
+.games-modal button { border-radius: 99px; }
+@media (max-width: 480px) {
+  .games-modal [role="tab"] { font-size: 9px; letter-spacing: 0; padding: 6px 2px; }
+  .games-modal h2 { font-size: 20px; }
+}

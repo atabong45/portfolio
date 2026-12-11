@@ -1,0 +1,64 @@
+{
+  "nav": {
+    "home": "Home",
+    "about": "About",
+    "projects": "Projects",
+    "blog": "Blog",
+    "skills": "Skills",
+    "certifications": "Certifications",
+    "contact": "Contact"
+  },
+  "hero": {
+    "title": "ATABONG STEPHANE",
+    "subtitle": "Software Engineer | Data & AI Specialist",
+    "tagline": "Building intelligent systems and beautiful software",
+    "cta1": "Contact Me",
+    "cta2": "Explore My Work",
+    "cta3": "Download CV"
+  },
+  "about": {
+    "title": "About Me",
+    "description": "5th year Computer Engineering student at ENSPY, passionate about AI and data with strong web development skills. Curious, quick learner with excellent adaptability, I work effectively under pressure while maintaining a collaborative spirit.",
+    "experience": "Experience",
+    "education": "Education"
+  },
+  "projects": {
+    "title": "My Projects",
+    "filter": "Filter by",
+    "all": "All",
+    "demo": "Demo",
+    "github": "Code"
+  },
+  "blog": {
+    "title": "Blog",
+    "readMore": "Read more"
+  },
+  "skills": {
+    "title": "Skills",
+    "stack": "Stack & Technologies"
+  },
+  "certifications": {
+    "title": "Certifications"
+  },
+  "contact": {
+    "title": "Contact",
+    "name": "Name",
+    "email": "Email",
+    "message": "Message",
+    "send": "Send",
+    "success": "Message sent successfully!",
+    "error": "Error sending message",
+    "success_desc": "I will get back to you as soon as possible.",
+    "error_desc": "An error occurred. Please try again."
+  },
+  "footer": {
+    "rights": "All rights reserved"
+  },
+  "games": {
+    "title": "Mini-Games",
+    "connect4": "Connect 4",
+    "snake": "Snake",
+    "minesweeper": "Minesweeper",
+    "tictactoe": "Tic-Tac-Toe"
+  }
+}

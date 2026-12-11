@@ -1,0 +1,64 @@
+{
+  "nav": {
+    "home": "Accueil",
+    "about": "À propos",
+    "projects": "Projets",
+    "blog": "Blog",
+    "skills": "Compétences",
+    "certifications": "Certifications",
+    "contact": "Contact"
+  },
+  "hero": {
+    "title": "ATABONG STEPHANE",
+    "subtitle": "Ingénieur Logiciel | Spécialiste Data & IA",
+    "tagline": "Construire des systèmes intelligents et des logiciels élégants",
+    "cta1": "Me Contacter",
+    "cta2": "Découvrir mes travaux",
+    "cta3": "Télécharger le CV"
+  },
+  "about": {
+    "title": "À Propos",
+    "description": "Étudiant en 5ᵉ année d'ingénierie informatique à l'ENSPY, passionné par l'IA et la data avec une solide maîtrise du développement web. Curieux, rapide à apprendre et possédant une excellente capacité d'adaptation, je sais travailler efficacement sous pression tout en gardant un esprit collaboratif.",
+    "experience": "Expérience",
+    "education": "Formation"
+  },
+  "projects": {
+    "title": "Mes Projets",
+    "filter": "Filtrer par",
+    "all": "Tous",
+    "demo": "Démo",
+    "github": "Code"
+  },
+  "blog": {
+    "title": "Articles",
+    "readMore": "Lire plus"
+  },
+  "skills": {
+    "title": "Compétences",
+    "stack": "Stack & Technologies"
+  },
+  "certifications": {
+    "title": "Certifications"
+  },
+  "contact": {
+    "title": "Contact",
+    "name": "Nom",
+    "email": "Email",
+    "message": "Message",
+    "send": "Envoyer",
+    "success": "Message envoyé avec succès !",
+    "error": "Erreur lors de l'envoi",
+    "success_desc": "Je vous répondrai dans les plus brefs délais.",
+    "error_desc": "Une erreur est survenue. Veuillez réessayer."
+  },
+  "footer": {
+    "rights": "Tous droits réservés"
+  },
+  "games": {
+    "title": "Mini-Jeux",
+    "connect4": "Puissance 4",
+    "snake": "Snake",
+    "minesweeper": "Démineur",
+    "tictactoe": "Tic-Tac-Toe"
+  }
+}
