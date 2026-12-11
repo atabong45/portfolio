@@ -1,4 +1,4 @@
-import { Suspense, lazy, useCallback, useEffect, useState } from 'react';
+import { Component, Suspense, lazy, useCallback, useEffect, useState } from 'react';
 import { Canvas } from '@react-three/fiber';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
@@ -31,6 +31,25 @@ function Fallback() {
   return <div className="no-webgl" aria-hidden="true" />;
 }
 
+// Some browsers (old devices, locked-down machines) have no WebGL: the page must still work.
+const hasWebGL = (() => {
+  if (typeof document === 'undefined') return false;
+  try {
+    const c = document.createElement('canvas');
+    return !!(c.getContext('webgl2') || c.getContext('webgl'));
+  } catch {
+    return false;
+  }
+})();
+
+// If the 3D scene fails for any reason, keep the text layer and show the still background.
+class SceneGuard extends Component {
+  constructor(props) { super(props); this.state = { failed: false }; }
+  static getDerivedStateFromError() { return { failed: true }; }
+  componentDidCatch(error) { console.warn('[scene]', error); this.props.onFail?.(); }
+  render() { return this.state.failed ? <Fallback /> : this.props.children; }
+}
+
 export default function App() {
   const [ready, setReady] = useState(false);
   const [entered, setEntered] = useState(false);
@@ -41,6 +60,7 @@ export default function App() {
   const [aiOpen, setAiOpen] = useState(false);
   const t = ui[lang];
   const onDone = useCallback(() => setEntered(true), []);
+  useEffect(() => { if (!hasWebGL) setReady(true); }, []);
 
   // Smooth scroll + page progress + section ranges for the camera.
   useEffect(() => {
@@ -199,6 +219,8 @@ export default function App() {
   return (
     <>
       <div className="stage" aria-hidden="true">
+        {!hasWebGL ? <Fallback /> : (
+        <SceneGuard onFail={() => setReady(true)}>
         <Canvas
           dpr={[1, store.small ? 1.5 : 1.75]}
           camera={{ position: [0, 0.3, 7.5], fov: store.small ? 62 : 45, near: 0.1, far: 140 }}
@@ -210,6 +232,8 @@ export default function App() {
             <Experience />
           </Suspense>
         </Canvas>
+        </SceneGuard>
+        )}
       </div>
 
       <header className="nav">
